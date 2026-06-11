@@ -1,0 +1,581 @@
+﻿@model IEnumerable<votersurvey.Models.tbl_BoothSurvey>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>All Booth Surveys Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #000;
+            font-size: 11px;
+            line-height: 1.3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2, h3, h4 {
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        .booth-section {
+            border: 2px solid #000;
+            padding: 15px;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            background-color: #f2f2f2;
+            padding: 5px;
+            font-weight: bold;
+            text-align: left;
+            border: 1px solid #000;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th, td {
+            padding: 5px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        .badge-danger {
+            color: red;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            color: green;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        @@media print {
+            body {
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="text-align: center; margin-bottom: 20px;">
+        <button onclick="window.print();" style="padding: 10px 20px; font-size: 14px; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px;">Print Report / Save as PDF</button>
+        <a   style="padding: 10px 20px; font-size: 14px; background-color: #ffd800; color: white; border: none; cursor: pointer; border-radius: 4px; text-align: center; margin-bottom: 20px;" href="@Url.Action("BoothServeyList", "Admin")"
+           class="btn btn-secondary">
+            <i class="ti ti-arrow-left"></i> Back
+        </a>
+    </div>
+    
+    @foreach (var item in Model)
+    {
+        string resolvedBoothName = "";
+        string resolvedVillageName = "";
+        string resolvedEmployeeName = "";
+
+        using (var db = new votersurvey.Models.growup_dharmdbEntities())
+        {
+            if (!string.IsNullOrEmpty(item.BoothNo))
+            {
+                resolvedBoothName = db.tbl_Booth.Where(x => x.Id.ToString() == item.BoothNo).Select(x => x.BoothName).FirstOrDefault() ?? "";
+            }
+            if (item.VillageId.HasValue)
+            {
+                resolvedVillageName = db.tbl_Panchayat.Where(x => x.Id == item.VillageId.Value).Select(x => x.PanchayatName).FirstOrDefault() ?? "";
+            }
+            if (item.SurveyEmployeeId.HasValue)
+            {
+                resolvedEmployeeName = db.SurveyForms.Where(x => x.Id == item.SurveyEmployeeId.Value).Select(x => x.FullName).FirstOrDefault() ?? "";
+            }
+        }
+
+        <div class="booth-section">
+            <h3>BOOTH SURVEY REPORT</h3>
+            <h4>Booth No: @item.BoothNo</h4>
+
+            <!-- Basic Info Table -->
+            <table>
+                <tr>
+                    <th width="25%">Survey ID</th>
+                    <td width="25%">#@item.Id</td>
+                    <th width="25%">Created Date</th>
+                    <td width="25%">@(item.CreateDate.HasValue ? item.CreateDate.Value.ToString("dd MMM yyyy hh:mm tt") : "N/A")</td>
+                </tr>
+                <tr>
+                    <th>Village / Panchayat Name</th>
+                    <td>@resolvedVillageName (ID: @item.VillageId)</td>
+                    <th>Surveyor Name</th>
+                    <td>@resolvedEmployeeName (ID: @item.SurveyEmployeeId)</td>
+                </tr>
+            </table>
+
+            <!-- 1. Caste Population Statistics -->
+            <div class="section-title">Caste Population Statistics</div>
+            <table>
+                <tr>
+                    <th>Caste Category</th>
+                    <th>Voter Strength</th>
+                    <th>Caste Category</th>
+                    <th>Voter Strength</th>
+                </tr>
+                <tr>
+                    <td><strong>Jaat</strong></td>
+                    <td>@(item.Jaat?.ToString() ?? "0")</td>
+                    <td><strong>Gujjar</strong></td>
+                    <td>@(item.Gujjar?.ToString() ?? "0")</td>
+                </tr>
+                <tr>
+                    <td><strong>Dalit</strong></td>
+                    <td>@(item.Dalit?.ToString() ?? "0")</td>
+                    <td><strong>OBC</strong></td>
+                    <td>@(item.OBC?.ToString() ?? "0")</td>
+                </tr>
+                <tr>
+                    <td><strong>Alpasankhyak (Minority)</strong></td>
+                    <td>@(item.Alpasankhyak?.ToString() ?? "0")</td>
+                    <td><strong>Anya Caste (Others)</strong></td>
+                    <td>@(item.Anya_Caste?.ToString() ?? "0")</td>
+                </tr>
+                <tr style="background-color: #f9f9f9; font-weight: bold;">
+                    <td>Total Demographic Strength</td>
+                    <td colspan="3">@((item.Jaat ?? 0) + (item.Gujjar ?? 0) + (item.Dalit ?? 0) + (item.OBC ?? 0) + (item.Alpasankhyak ?? 0) + (item.Anya_Caste ?? 0))</td>
+                </tr>
+            </table>
+
+            <!-- 2. Pradhan Details -->
+            <div class="section-title">Pradhan Details (Village Head)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pradhan Category</th>
+                        <th>Name</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1st Pradhan</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan1st_Name) ? "-" : item.Pradhan1st_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan1st_Jaati) ? "-" : item.Pradhan1st_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan1st_Mobile) ? "-" : item.Pradhan1st_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2nd Pradhan</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan2nd_Name) ? "-" : item.Pradhan2nd_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan2nd_Jaati) ? "-" : item.Pradhan2nd_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan2nd_Mobile) ? "-" : item.Pradhan2nd_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3rd Pradhan</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan3rd_Name) ? "-" : item.Pradhan3rd_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan3rd_Jaati) ? "-" : item.Pradhan3rd_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Pradhan3rd_Mobile) ? "-" : item.Pradhan3rd_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mir Sahab Muslim</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.MirSahabName) ? "-" : item.MirSahabName)</td>
+                        <td>-</td>
+                        <td>@(string.IsNullOrEmpty(item.MirSahabContactNumber) ? "-" : item.MirSahabContactNumber)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 3. Janpratinidhi (JP) Details -->
+            <div class="section-title">Janpratinidhi (JP) Details (Year: @(string.IsNullOrEmpty(item.JP_Varsh) ? "N/A" : item.JP_Varsh))</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>JP Category</th>
+                        <th>Name</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1st JP</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.JP1st_Name) ? "-" : item.JP1st_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP1st_Jaati) ? "-" : item.JP1st_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP1st_Mobile) ? "-" : item.JP1st_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2nd JP</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.JP2nd_Name) ? "-" : item.JP2nd_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP2nd_Jaati) ? "-" : item.JP2nd_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP2nd_Mobile) ? "-" : item.JP2nd_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3rd JP</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.JP3rd_Name) ? "-" : item.JP3rd_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP3rd_Jaati) ? "-" : item.JP3rd_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.JP3rd_Mobile) ? "-" : item.JP3rd_Mobile)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 4. Youth Leaders (Yuva) Details -->
+            <div class="section-title">Youth Leaders (Yuva) Details</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Youth No.</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                        <th>Team Count</th>
+                        <th>Role / Responsibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Yuva 1</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_Name) ? "-" : item.Yuva1_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_Umra) ? "-" : item.Yuva1_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_Jaati) ? "-" : item.Yuva1_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_Mobile) ? "-" : item.Yuva1_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_TeamCount) ? "-" : item.Yuva1_TeamCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva1_Role) ? "-" : item.Yuva1_Role)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yuva 2</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_Name) ? "-" : item.Yuva2_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_Umra) ? "-" : item.Yuva2_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_Jaati) ? "-" : item.Yuva2_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_Mobile) ? "-" : item.Yuva2_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_TeamCount) ? "-" : item.Yuva2_TeamCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva2_Role) ? "-" : item.Yuva2_Role)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Yuva 3</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_Name) ? "-" : item.Yuva3_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_Umra) ? "-" : item.Yuva3_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_Jaati) ? "-" : item.Yuva3_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_Mobile) ? "-" : item.Yuva3_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_TeamCount) ? "-" : item.Yuva3_TeamCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.Yuva3_Role) ? "-" : item.Yuva3_Role)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 5. Influential Families (Prabhavshali Parivar) -->
+            <div class="section-title">Influential Families (Prabhavshali Parivar)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Family No.</th>
+                        <th>Head of Family</th>
+                        <th>Member Count</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                        <th>Influence Area</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Family 1</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_Pramukh) ? "-" : item.InfFamily1_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_MemberCount) ? "-" : item.InfFamily1_MemberCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_Jaati) ? "-" : item.InfFamily1_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_Mobile) ? "-" : item.InfFamily1_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_PrabhavKshetra) ? "-" : item.InfFamily1_PrabhavKshetra)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily1_Vivaran) ? "-" : item.InfFamily1_Vivaran)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Family 2</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_Pramukh) ? "-" : item.InfFamily2_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_MemberCount) ? "-" : item.InfFamily2_MemberCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_Jaati) ? "-" : item.InfFamily2_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_Mobile) ? "-" : item.InfFamily2_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_PrabhavKshetra) ? "-" : item.InfFamily2_PrabhavKshetra)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily2_Vivaran) ? "-" : item.InfFamily2_Vivaran)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Family 3</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_Pramukh) ? "-" : item.InfFamily3_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_MemberCount) ? "-" : item.InfFamily3_MemberCount)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_Jaati) ? "-" : item.InfFamily3_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_Mobile) ? "-" : item.InfFamily3_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_PrabhavKshetra) ? "-" : item.InfFamily3_PrabhavKshetra)</td>
+                        <td>@(string.IsNullOrEmpty(item.InfFamily3_Vivaran) ? "-" : item.InfFamily3_Vivaran)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 6. Social & Religious Contributor Families -->
+            <div class="section-title">Social & Religious Contributor Families</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Family No.</th>
+                        <th>Head of Family</th>
+                        <th>Contribution</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                        <th>Village Influence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Family 1</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily1_Pramukh) ? "-" : item.SocFamily1_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily1_Yogdan) ? "-" : item.SocFamily1_Yogdan)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily1_Jaati) ? "-" : item.SocFamily1_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily1_Mobile) ? "-" : item.SocFamily1_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily1_GaonPrabhav) ? "-" : item.SocFamily1_GaonPrabhav)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Family 2</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily2_Pramukh) ? "-" : item.SocFamily2_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily2_Yogdan) ? "-" : item.SocFamily2_Yogdan)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily2_Jaati) ? "-" : item.SocFamily2_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily2_Mobile) ? "-" : item.SocFamily2_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily2_GaonPrabhav) ? "-" : item.SocFamily2_GaonPrabhav)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Family 3</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily3_Pramukh) ? "-" : item.SocFamily3_Pramukh)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily3_Yogdan) ? "-" : item.SocFamily3_Yogdan)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily3_Jaati) ? "-" : item.SocFamily3_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily3_Mobile) ? "-" : item.SocFamily3_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.SocFamily3_GaonPrabhav) ? "-" : item.SocFamily3_GaonPrabhav)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 7. Sports Talents & Achievers -->
+            <div class="section-title">Sports Talents & Achievers</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sports Person</th>
+                        <th>Name</th>
+                        <th>Sport Type</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                        <th>Achievement</th>
+                        <th>Contact No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Person 1</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_Name) ? "-" : item.Sports1_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_KhelPrakar) ? "-" : item.Sports1_KhelPrakar)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_Jaati) ? "-" : item.Sports1_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_Mobile) ? "-" : item.Sports1_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_Uplabdhi) ? "-" : item.Sports1_Uplabdhi)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports1_SamparkNo) ? "-" : item.Sports1_SamparkNo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Person 2</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_Name) ? "-" : item.Sports2_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_KhelPrakar) ? "-" : item.Sports2_KhelPrakar)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_Jaati) ? "-" : item.Sports2_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_Mobile) ? "-" : item.Sports2_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_Uplabdhi) ? "-" : item.Sports2_Uplabdhi)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports2_SamparkNo) ? "-" : item.Sports2_SamparkNo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Person 3</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_Name) ? "-" : item.Sports3_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_KhelPrakar) ? "-" : item.Sports3_KhelPrakar)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_Jaati) ? "-" : item.Sports3_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_Mobile) ? "-" : item.Sports3_Mobile)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_Uplabdhi) ? "-" : item.Sports3_Uplabdhi)</td>
+                        <td>@(string.IsNullOrEmpty(item.Sports3_SamparkNo) ? "-" : item.Sports3_SamparkNo)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 8. Women Influencers (Mahila) -->
+            <div class="section-title">Women Influencers (Mahila)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mahila No.</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Role (Bhumika)</th>
+                        <th>Caste (Jaati)</th>
+                        <th>Mobile No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mahila 1</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila1_Name) ? "-" : item.Mahila1_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila1_Umra) ? "-" : item.Mahila1_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila1_Bhumika) ? "-" : item.Mahila1_Bhumika)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila1_Jaati) ? "-" : item.Mahila1_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila1_Mobile) ? "-" : item.Mahila1_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mahila 2</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila2_Name) ? "-" : item.Mahila2_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila2_Umra) ? "-" : item.Mahila2_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila2_Bhumika) ? "-" : item.Mahila2_Bhumika)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila2_Jaati) ? "-" : item.Mahila2_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila2_Mobile) ? "-" : item.Mahila2_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mahila 3</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila3_Name) ? "-" : item.Mahila3_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila3_Umra) ? "-" : item.Mahila3_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila3_Bhumika) ? "-" : item.Mahila3_Bhumika)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila3_Jaati) ? "-" : item.Mahila3_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila3_Mobile) ? "-" : item.Mahila3_Mobile)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mahila 4</strong></td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila4_Name) ? "-" : item.Mahila4_Name)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila4_Umra) ? "-" : item.Mahila4_Umra)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila4_Bhumika) ? "-" : item.Mahila4_Bhumika)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila4_Jaati) ? "-" : item.Mahila4_Jaati)</td>
+                        <td>@(string.IsNullOrEmpty(item.Mahila4_Mobile) ? "-" : item.Mahila4_Mobile)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 9. Developmental & Administrative Issues -->
+            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                <!-- Vikas Samasya -->
+                <div style="flex: 1;">
+                    <div class="section-title" style="margin-top: 0;">Vikas Samasya (Developmental Issues)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sadak (Road)</td>
+                                <td>@(item.VP_Sadak == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Paani (Water)</td>
+                                <td>@(item.VP_Paani == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Bijli (Electricity)</td>
+                                <td>@(item.VP_Bijli == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Swasthya (Health)</td>
+                                <td>@(item.VP_Swasthya == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Shiksha (Education)</td>
+                                <td>@(item.VP_Shiksha == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Rojgar (Employment)</td>
+                                <td>@(item.VP_Rojgar == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Safai (Sanitation)</td>
+                                <td>@(item.VP_Safai == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Anya (Remarks)</td>
+                                <td>@(string.IsNullOrEmpty(item.VP_Anya) ? "N/A" : item.VP_Anya)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Prashasnik Samasya -->
+                <div style="flex: 1;">
+                    <div class="section-title" style="margin-top: 0;">Prashasnik Samasya (Admin Issues)</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sadak (Road)</td>
+                                <td>@(item.AP_Sadak == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Paani (Water)</td>
+                                <td>@(item.AP_Paani == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Bijli (Electricity)</td>
+                                <td>@(item.AP_Bijli == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Swasthya (Health)</td>
+                                <td>@(item.AP_Swasthya == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Shiksha (Education)</td>
+                                <td>@(item.AP_Shiksha == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Rojgar (Employment)</td>
+                                <td>@(item.AP_Rojgar == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Kanoon (Law & Order)</td>
+                                <td>@(item.AP_Kanoon == true ? "Issue Present" : "No Issue")</td>
+                            </tr>
+                            <tr>
+                                <td>Anya (Remarks)</td>
+                                <td>@(string.IsNullOrEmpty(item.AP_Anya) ? "N/A" : item.AP_Anya)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        if (item != Model.Last())
+        {
+            <div class="page-break"></div>
+        }
+    }
+
+    <script>
+        window.onload = function () {
+            // Automatically open print dialog
+            setTimeout(function () {
+                window.print();
+            }, 500);
+        };
+    </script>
+</body>
+</html>

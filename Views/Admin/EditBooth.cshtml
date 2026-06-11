@@ -1,0 +1,295 @@
+﻿@model votersurvey.Models.tbl_Booth
+@{
+    ViewBag.Title = "EditBooth";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>EditBooth</h2>
+
+
+
+
+<div class="page-wrapper">
+
+    <div class="content pb-0">
+
+
+        <form method="post" action="/Admin/UpdateBooth" enctype="multipart/form-data">
+
+            <div class="row">
+                <div class="col-xl-12">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h5 class="card-title">Update Booth</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <!-- State -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">State</label>
+
+                                        <select id="StateId" name="StateId" class="form-select">
+                                            <option value="">Select State</option>
+
+                                            @if (ViewBag.State != null)
+                                            {
+                                                foreach (var item in ViewBag.State)
+                                                {
+                                                    <option value="@item.Id" @(Model.StateId == item.Id ? "selected" : "")>
+                                                        @item.StateName
+                                                    </option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- District -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">District</label>
+
+                                        <select id="DistrictId" name="DistrictId" class="form-select">
+                                            <option value="">Select District</option>
+
+                                            @if (ViewBag.District != null)
+                                            {
+                                                foreach (var item in ViewBag.District)
+                                                {
+                                                    <option value="@item.Id" @(Model.DistrictId == item.Id ? "selected" : "")>
+                                                        @item.DistrictName
+                                                    </option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Assembly -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Assembly</label>
+
+                                        <select id="AssemblyId" name="AssemblyId" class="form-select">
+                                            <option value="">Select Assembly</option>
+
+                                            @if (ViewBag.Assembly != null)
+                                            {
+                                                foreach (var item in ViewBag.Assembly)
+                                                {
+                                                    <option value="@item.Id" @(Model.AssemblyId == item.Id ? "selected" : "")>
+                                                        @item.AssemblyName
+                                                    </option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Block -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Block</label>
+
+                                        <select id="BlockId" name="BlockId" class="form-select">
+                                            <option value="">Select Block</option>
+
+                                            @if (ViewBag.Block != null)
+                                            {
+                                                foreach (var item in ViewBag.Block)
+                                                {
+                                                    <option value="@item.Id" @(Model.BlockId == item.Id ? "selected" : "")>
+                                                        @item.BlockName
+                                                    </option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Panchayat -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Panchayat</label>
+
+                                        <select id="PanchayatId" name="PanchayatId" class="form-select">
+                                            <option value="">Select Panchayat</option>
+
+                                            @if (ViewBag.Panchayat != null)
+                                            {
+                                                foreach (var item in ViewBag.Panchayat)
+                                                {
+                                                    <option value="@item.Id" @(Model.PanchayatId == item.Id ? "selected" : "")>
+                                                        @item.PanchayatName
+                                                    </option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Booth Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Booth Name</label>
+
+                                        <input type="text" name="BoothName" value="@Model.BoothName"
+                                               class="form-control" placeholder="Enter Booth Name">
+                                    </div>
+                                </div>
+
+                                <!-- Hidden Id -->
+                                <input type="hidden" name="Id" value="@Model.Id" />
+
+                                <!-- Buttons -->
+                                <div class="col-lg-12">
+                                    <div class="d-flex justify-content-end gap-2">
+
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="ti ti-device-floppy"></i> Submit
+                                        </button>
+
+                                        <a href="/Admin/BoothList" class="btn btn-info">
+                                            <i class="ti ti-list"></i> View List
+                                        </a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </form>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '@TempData["SuccessMessage"]',
+            confirmButtonColor: '#3085d6'
+        });
+            </script>
+        }
+    </div>
+
+
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        // State Change
+        $("#StateId").change(function () {
+
+            var stateId = $(this).val();
+
+            $("#DistrictId").empty()
+                .append('<option value="">Select District</option>');
+
+            $("#AssemblyId").empty()
+                .append('<option value="">Select Assembly</option>');
+
+            $("#BlockId").empty()
+                .append('<option value="">Select Block</option>');
+
+            $.ajax({
+                url: '/Panchayat/GetDistrictByState',
+                type: 'GET',
+                data: { stateId: stateId },
+
+                success: function (result) {
+
+                    $.each(result, function (i, item) {
+
+                        $("#DistrictId").append(
+                            `<option value="${item.Id}">
+                                ${item.DistrictName}
+                            </option>`
+                        );
+                    });
+                }
+            });
+        });
+
+        // District Change
+        $("#DistrictId").change(function () {
+
+            var districtId = $(this).val();
+
+            $("#AssemblyId").empty()
+                .append('<option value="">Select Assembly</option>');
+
+            $("#BlockId").empty()
+                .append('<option value="">Select Block</option>');
+
+            $.ajax({
+                url: '/Panchayat/GetAssemblyByDistrict',
+                type: 'GET',
+                data: { districtId: districtId },
+
+                success: function (result) {
+
+                    $.each(result, function (i, item) {
+
+                        $("#AssemblyId").append(
+                            `<option value="${item.Id}">
+                                ${item.AssemblyName}
+                            </option>`
+                        );
+                    });
+                }
+            });
+        });
+
+        // Assembly Change
+        $("#AssemblyId").change(function () {
+
+            var assemblyId = $(this).val();
+
+            $("#BlockId").empty()
+                .append('<option value="">Select Block</option>');
+
+            $.ajax({
+                url: '/Panchayat/GetBlockByAssembly',
+                type: 'GET',
+                data: { assemblyId: assemblyId },
+
+                success: function (result) {
+
+                    $.each(result, function (i, item) {
+
+                        $("#BlockId").append(
+                            `<option value="${item.Id}">
+                                ${item.BlockName}
+                            </option>`
+                        );
+                    });
+                }
+            });
+        });
+
+    });
+</script>
+
+
+
+

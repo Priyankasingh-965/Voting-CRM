@@ -1,0 +1,417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="growup_dharmdbModelStoreContainer" CdmEntityContainer="growup_dharmdbEntities">
+    <EntitySetMapping Name="SurveyForms">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.SurveyForm">
+        <MappingFragment StoreEntitySet="SurveyForm">
+          <ScalarProperty Name="UniqueId" ColumnName="UniqueId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="AlternateNumber" ColumnName="AlternateNumber" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="District" ColumnName="District" />
+          <ScalarProperty Name="IdentityType" ColumnName="IdentityType" />
+          <ScalarProperty Name="AadhaarNumber" ColumnName="AadhaarNumber" />
+          <ScalarProperty Name="VoterID" ColumnName="VoterID" />
+          <ScalarProperty Name="UserImage" ColumnName="UserImage" />
+          <ScalarProperty Name="JoiningDate" ColumnName="JoiningDate" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="AdharImage" ColumnName="AdharImage" />
+          <ScalarProperty Name="PanImage" ColumnName="PanImage" />
+          <ScalarProperty Name="VoterIdImage" ColumnName="VoterIdImage" />
+          <ScalarProperty Name="DrivingLicenseImage" ColumnName="DrivingLicenseImage" />
+          <ScalarProperty Name="AssignedVillageId" ColumnName="AssignedVillageId" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Admin">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Admin">
+        <MappingFragment StoreEntitySet="tbl_Admin">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="AdminId" ColumnName="AdminId" />
+          <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="AdminName" ColumnName="AdminName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Assembly">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Assembly">
+        <MappingFragment StoreEntitySet="tbl_Assembly">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="AssemblyName" ColumnName="AssemblyName" />
+          <ScalarProperty Name="StateId" ColumnName="StateId" />
+          <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_banners">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_banners">
+        <MappingFragment StoreEntitySet="tbl_banners">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BannerImage" ColumnName="BannerImage" />
+          <ScalarProperty Name="BannerType" ColumnName="BannerType" />
+          <ScalarProperty Name="BannerSize" ColumnName="BannerSize" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Block">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Block">
+        <MappingFragment StoreEntitySet="tbl_Block">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BlockName" ColumnName="BlockName" />
+          <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+          <ScalarProperty Name="StateId" ColumnName="StateId" />
+          <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Booth">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Booth">
+        <MappingFragment StoreEntitySet="tbl_Booth">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+          <ScalarProperty Name="PanchayatId" ColumnName="PanchayatId" />
+          <ScalarProperty Name="BlockId" ColumnName="BlockId" />
+          <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+          <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+          <ScalarProperty Name="StateId" ColumnName="StateId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_District">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_District">
+        <MappingFragment StoreEntitySet="tbl_District">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="DistrictName" ColumnName="DistrictName" />
+          <ScalarProperty Name="SID" ColumnName="SID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Gallery">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Gallery">
+        <MappingFragment StoreEntitySet="tbl_Gallery">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="ImageOrVideo" ColumnName="ImageOrVideo" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_JoinCampaign">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_JoinCampaign">
+        <MappingFragment StoreEntitySet="tbl_JoinCampaign">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="FatherHusbandName" ColumnName="FatherHusbandName" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="AlternateMobile" ColumnName="AlternateMobile" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+          <ScalarProperty Name="Photo" ColumnName="Photo" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="District" ColumnName="District" />
+          <ScalarProperty Name="Assembly" ColumnName="Assembly" />
+          <ScalarProperty Name="Block" ColumnName="Block" />
+          <ScalarProperty Name="VillageWard" ColumnName="VillageWard" />
+          <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+          <ScalarProperty Name="FullAddress" ColumnName="FullAddress" />
+          <ScalarProperty Name="BoothNumber" ColumnName="BoothNumber" />
+          <ScalarProperty Name="VoterIdNumber" ColumnName="VoterIdNumber" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="Education" ColumnName="Education" />
+          <ScalarProperty Name="InterestedRole" ColumnName="InterestedRole" />
+          <ScalarProperty Name="SupportBJP" ColumnName="SupportBJP" />
+          <ScalarProperty Name="ReceiveUpdates" ColumnName="ReceiveUpdates" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_News">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_News">
+        <MappingFragment StoreEntitySet="tbl_News">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Image" ColumnName="Image" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Panchayat">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Panchayat">
+        <MappingFragment StoreEntitySet="tbl_Panchayat">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="PanchayatName" ColumnName="PanchayatName" />
+          <ScalarProperty Name="BlockId" ColumnName="BlockId" />
+          <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+          <ScalarProperty Name="StateId" ColumnName="StateId" />
+          <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_State">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_State">
+        <MappingFragment StoreEntitySet="tbl_State">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="StateName" ColumnName="StateName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Tbl_Survey_ManageMent">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.Tbl_Survey_ManageMent">
+        <MappingFragment StoreEntitySet="Tbl_Survey_ManageMent">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="VoterName" ColumnName="VoterName" />
+          <ScalarProperty Name="Village" ColumnName="Village" />
+          <ScalarProperty Name="BoothNo" ColumnName="BoothNo" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+          <ScalarProperty Name="VoterId" ColumnName="VoterId" />
+          <ScalarProperty Name="Age" ColumnName="Age" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="WorkBetterInAssembly" ColumnName="WorkBetterInAssembly" />
+          <ScalarProperty Name="SatisfiedOrNot" ColumnName="SatisfiedOrNot" />
+          <ScalarProperty Name="WorkDoneByMLA" ColumnName="WorkDoneByMLA" />
+          <ScalarProperty Name="IsMlaWinAgain" ColumnName="IsMlaWinAgain" />
+          <ScalarProperty Name="StrongestCandidate" ColumnName="StrongestCandidate" />
+          <ScalarProperty Name="EasyToMeetCandidate" ColumnName="EasyToMeetCandidate" />
+          <ScalarProperty Name="CandidateProfile" ColumnName="CandidateProfile" />
+          <ScalarProperty Name="WiningPotential" ColumnName="WiningPotential" />
+          <ScalarProperty Name="Public_Vote" ColumnName="Public_Vote" />
+          <ScalarProperty Name="PublicOpinion" ColumnName="PublicOpinion" />
+          <ScalarProperty Name="Party_Situation" ColumnName="Party_Situation" />
+          <ScalarProperty Name="PublicSuggestion" ColumnName="PublicSuggestion" />
+          <ScalarProperty Name="PublicImage" ColumnName="PublicImage" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="IsVoting" ColumnName="IsVoting" />
+          <ScalarProperty Name="LastElectionVotingParty" ColumnName="LastElectionVotingParty" />
+          <ScalarProperty Name="CurrentElectionParty" ColumnName="CurrentElectionParty" />
+          <ScalarProperty Name="IsPublicSatisfiedFromCurrentMLA" ColumnName="IsPublicSatisfiedFromCurrentMLA" />
+          <ScalarProperty Name="Public_Priority" ColumnName="Public_Priority" />
+          <ScalarProperty Name="Problem_Solving_Candidate" ColumnName="Problem_Solving_Candidate" />
+          <ScalarProperty Name="WhoStandWithPublicInBadSituation" ColumnName="WhoStandWithPublicInBadSituation" />
+          <ScalarProperty Name="IsCurrentMLA_Active" ColumnName="IsCurrentMLA_Active" />
+          <ScalarProperty Name="MeetingPeopleWith" ColumnName="MeetingPeopleWith" />
+          <ScalarProperty Name="SatisfiedWithPresentGovernmmentOrNot" ColumnName="SatisfiedWithPresentGovernmmentOrNot" />
+          <ScalarProperty Name="WinningParty" ColumnName="WinningParty" />
+          <ScalarProperty Name="TotalVoterInHouse" ColumnName="TotalVoterInHouse" />
+          <ScalarProperty Name="VoteDeciderInHouse" ColumnName="VoteDeciderInHouse" />
+          <ScalarProperty Name="VoteDeciderName" ColumnName="VoteDeciderName" />
+          <ScalarProperty Name="VoteDeciderContact" ColumnName="VoteDeciderContact" />
+          <ScalarProperty Name="VoteDeciderOccupation" ColumnName="VoteDeciderOccupation" />
+          <ScalarProperty Name="VillageId" ColumnName="VillageId" />
+          <ScalarProperty Name="SurveyEmployeeId" ColumnName="SurveyEmployeeId" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="Publoic_Problem" ColumnName="Publoic_Problem" />
+          <ScalarProperty Name="WhichTypeCandidatePeoplePrefer" ColumnName="WhichTypeCandidatePeoplePrefer" />
+          <ScalarProperty Name="IfTodayElectionHappenWhoseYouVote" ColumnName="IfTodayElectionHappenWhoseYouVote" />
+          <ScalarProperty Name="YourAreaSituation" ColumnName="YourAreaSituation" />
+          <ScalarProperty Name="IsNdaAllianceStrong" ColumnName="IsNdaAllianceStrong" />
+          <ScalarProperty Name="BirthDay" ColumnName="BirthDay" />
+          <ScalarProperty Name="MarriedOrUnMarried" ColumnName="MarriedOrUnMarried" />
+          <ScalarProperty Name="Anniversary" ColumnName="Anniversary" />
+          <ScalarProperty Name="SatisfiedWithCentralGovernMent" ColumnName="SatisfiedWithCentralGovernMent" />
+          <ScalarProperty Name="WhyYouWantToVoteCurrentMLA" ColumnName="WhyYouWantToVoteCurrentMLA" />
+          <ScalarProperty Name="WhyYouDontWantToVoteCurrentMLA" ColumnName="WhyYouDontWantToVoteCurrentMLA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_AdminLogin">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_AdminLogin">
+        <MappingFragment StoreEntitySet="tbl_AdminLogin">
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_BoothSurvey">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_BoothSurvey">
+        <MappingFragment StoreEntitySet="tbl_BoothSurvey">
+          <ScalarProperty Name="MirSahabContactNumber" ColumnName="MirSahabContactNumber" />
+          <ScalarProperty Name="MirSahabName" ColumnName="MirSahabName" />
+          <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+          <ScalarProperty Name="Mahila4_GaonPrabhav" ColumnName="Mahila4_GaonPrabhav" />
+          <ScalarProperty Name="Mahila4_Mobile" ColumnName="Mahila4_Mobile" />
+          <ScalarProperty Name="Mahila4_Jaati" ColumnName="Mahila4_Jaati" />
+          <ScalarProperty Name="Mahila4_Bhumika" ColumnName="Mahila4_Bhumika" />
+          <ScalarProperty Name="Mahila4_Umra" ColumnName="Mahila4_Umra" />
+          <ScalarProperty Name="Mahila4_Name" ColumnName="Mahila4_Name" />
+          <ScalarProperty Name="Mahila3_GaonPrabhav" ColumnName="Mahila3_GaonPrabhav" />
+          <ScalarProperty Name="Mahila3_Mobile" ColumnName="Mahila3_Mobile" />
+          <ScalarProperty Name="Mahila3_Jaati" ColumnName="Mahila3_Jaati" />
+          <ScalarProperty Name="Mahila3_Bhumika" ColumnName="Mahila3_Bhumika" />
+          <ScalarProperty Name="Mahila3_Umra" ColumnName="Mahila3_Umra" />
+          <ScalarProperty Name="Mahila3_Name" ColumnName="Mahila3_Name" />
+          <ScalarProperty Name="Mahila2_GaonPrabhav" ColumnName="Mahila2_GaonPrabhav" />
+          <ScalarProperty Name="Mahila2_Mobile" ColumnName="Mahila2_Mobile" />
+          <ScalarProperty Name="Mahila2_Jaati" ColumnName="Mahila2_Jaati" />
+          <ScalarProperty Name="Mahila2_Bhumika" ColumnName="Mahila2_Bhumika" />
+          <ScalarProperty Name="Mahila2_Umra" ColumnName="Mahila2_Umra" />
+          <ScalarProperty Name="Mahila2_Name" ColumnName="Mahila2_Name" />
+          <ScalarProperty Name="Mahila1_GaonPrabhav" ColumnName="Mahila1_GaonPrabhav" />
+          <ScalarProperty Name="Mahila1_Mobile" ColumnName="Mahila1_Mobile" />
+          <ScalarProperty Name="Mahila1_Jaati" ColumnName="Mahila1_Jaati" />
+          <ScalarProperty Name="Mahila1_Bhumika" ColumnName="Mahila1_Bhumika" />
+          <ScalarProperty Name="Mahila1_Umra" ColumnName="Mahila1_Umra" />
+          <ScalarProperty Name="Mahila1_Name" ColumnName="Mahila1_Name" />
+          <ScalarProperty Name="Sports3_SamparkNo" ColumnName="Sports3_SamparkNo" />
+          <ScalarProperty Name="Sports3_Uplabdhi" ColumnName="Sports3_Uplabdhi" />
+          <ScalarProperty Name="Sports3_Mobile" ColumnName="Sports3_Mobile" />
+          <ScalarProperty Name="Sports3_Jaati" ColumnName="Sports3_Jaati" />
+          <ScalarProperty Name="Sports3_KhelPrakar" ColumnName="Sports3_KhelPrakar" />
+          <ScalarProperty Name="Sports3_Name" ColumnName="Sports3_Name" />
+          <ScalarProperty Name="Sports2_SamparkNo" ColumnName="Sports2_SamparkNo" />
+          <ScalarProperty Name="Sports2_Uplabdhi" ColumnName="Sports2_Uplabdhi" />
+          <ScalarProperty Name="Sports2_Mobile" ColumnName="Sports2_Mobile" />
+          <ScalarProperty Name="Sports2_Jaati" ColumnName="Sports2_Jaati" />
+          <ScalarProperty Name="Sports2_KhelPrakar" ColumnName="Sports2_KhelPrakar" />
+          <ScalarProperty Name="Sports2_Name" ColumnName="Sports2_Name" />
+          <ScalarProperty Name="Sports1_SamparkNo" ColumnName="Sports1_SamparkNo" />
+          <ScalarProperty Name="Sports1_Uplabdhi" ColumnName="Sports1_Uplabdhi" />
+          <ScalarProperty Name="Sports1_Mobile" ColumnName="Sports1_Mobile" />
+          <ScalarProperty Name="Sports1_Jaati" ColumnName="Sports1_Jaati" />
+          <ScalarProperty Name="Sports1_KhelPrakar" ColumnName="Sports1_KhelPrakar" />
+          <ScalarProperty Name="Sports1_Name" ColumnName="Sports1_Name" />
+          <ScalarProperty Name="AP_Anya" ColumnName="AP_Anya" />
+          <ScalarProperty Name="AP_Kanoon" ColumnName="AP_Kanoon" />
+          <ScalarProperty Name="AP_Rojgar" ColumnName="AP_Rojgar" />
+          <ScalarProperty Name="AP_Shiksha" ColumnName="AP_Shiksha" />
+          <ScalarProperty Name="AP_Swasthya" ColumnName="AP_Swasthya" />
+          <ScalarProperty Name="AP_Bijli" ColumnName="AP_Bijli" />
+          <ScalarProperty Name="AP_Sadak" ColumnName="AP_Sadak" />
+          <ScalarProperty Name="AP_Paani" ColumnName="AP_Paani" />
+          <ScalarProperty Name="VP_Anya" ColumnName="VP_Anya" />
+          <ScalarProperty Name="VP_Safai" ColumnName="VP_Safai" />
+          <ScalarProperty Name="VP_Rojgar" ColumnName="VP_Rojgar" />
+          <ScalarProperty Name="VP_Shiksha" ColumnName="VP_Shiksha" />
+          <ScalarProperty Name="VP_Swasthya" ColumnName="VP_Swasthya" />
+          <ScalarProperty Name="VP_Bijli" ColumnName="VP_Bijli" />
+          <ScalarProperty Name="VP_Sadak" ColumnName="VP_Sadak" />
+          <ScalarProperty Name="VP_Paani" ColumnName="VP_Paani" />
+          <ScalarProperty Name="SocFamily3_GaonPrabhav" ColumnName="SocFamily3_GaonPrabhav" />
+          <ScalarProperty Name="SocFamily3_Mobile" ColumnName="SocFamily3_Mobile" />
+          <ScalarProperty Name="SocFamily3_Jaati" ColumnName="SocFamily3_Jaati" />
+          <ScalarProperty Name="SocFamily3_Yogdan" ColumnName="SocFamily3_Yogdan" />
+          <ScalarProperty Name="SocFamily3_Pramukh" ColumnName="SocFamily3_Pramukh" />
+          <ScalarProperty Name="SocFamily2_GaonPrabhav" ColumnName="SocFamily2_GaonPrabhav" />
+          <ScalarProperty Name="SocFamily2_Mobile" ColumnName="SocFamily2_Mobile" />
+          <ScalarProperty Name="SocFamily2_Jaati" ColumnName="SocFamily2_Jaati" />
+          <ScalarProperty Name="SocFamily2_Yogdan" ColumnName="SocFamily2_Yogdan" />
+          <ScalarProperty Name="SocFamily2_Pramukh" ColumnName="SocFamily2_Pramukh" />
+          <ScalarProperty Name="SocFamily1_GaonPrabhav" ColumnName="SocFamily1_GaonPrabhav" />
+          <ScalarProperty Name="SocFamily1_Mobile" ColumnName="SocFamily1_Mobile" />
+          <ScalarProperty Name="SocFamily1_Jaati" ColumnName="SocFamily1_Jaati" />
+          <ScalarProperty Name="SocFamily1_Yogdan" ColumnName="SocFamily1_Yogdan" />
+          <ScalarProperty Name="SocFamily1_Pramukh" ColumnName="SocFamily1_Pramukh" />
+          <ScalarProperty Name="InfFamily3_Vivaran" ColumnName="InfFamily3_Vivaran" />
+          <ScalarProperty Name="InfFamily3_PrabhavKshetra" ColumnName="InfFamily3_PrabhavKshetra" />
+          <ScalarProperty Name="InfFamily3_Mobile" ColumnName="InfFamily3_Mobile" />
+          <ScalarProperty Name="InfFamily3_Jaati" ColumnName="InfFamily3_Jaati" />
+          <ScalarProperty Name="InfFamily3_MemberCount" ColumnName="InfFamily3_MemberCount" />
+          <ScalarProperty Name="InfFamily3_Pramukh" ColumnName="InfFamily3_Pramukh" />
+          <ScalarProperty Name="InfFamily2_Vivaran" ColumnName="InfFamily2_Vivaran" />
+          <ScalarProperty Name="InfFamily2_PrabhavKshetra" ColumnName="InfFamily2_PrabhavKshetra" />
+          <ScalarProperty Name="InfFamily2_Mobile" ColumnName="InfFamily2_Mobile" />
+          <ScalarProperty Name="InfFamily2_Jaati" ColumnName="InfFamily2_Jaati" />
+          <ScalarProperty Name="InfFamily2_MemberCount" ColumnName="InfFamily2_MemberCount" />
+          <ScalarProperty Name="InfFamily2_Pramukh" ColumnName="InfFamily2_Pramukh" />
+          <ScalarProperty Name="InfFamily1_Vivaran" ColumnName="InfFamily1_Vivaran" />
+          <ScalarProperty Name="InfFamily1_PrabhavKshetra" ColumnName="InfFamily1_PrabhavKshetra" />
+          <ScalarProperty Name="InfFamily1_Mobile" ColumnName="InfFamily1_Mobile" />
+          <ScalarProperty Name="InfFamily1_Jaati" ColumnName="InfFamily1_Jaati" />
+          <ScalarProperty Name="InfFamily1_MemberCount" ColumnName="InfFamily1_MemberCount" />
+          <ScalarProperty Name="InfFamily1_Pramukh" ColumnName="InfFamily1_Pramukh" />
+          <ScalarProperty Name="Yuva3_Role" ColumnName="Yuva3_Role" />
+          <ScalarProperty Name="Yuva3_TeamCount" ColumnName="Yuva3_TeamCount" />
+          <ScalarProperty Name="Yuva3_Jaati" ColumnName="Yuva3_Jaati" />
+          <ScalarProperty Name="Yuva3_Mobile" ColumnName="Yuva3_Mobile" />
+          <ScalarProperty Name="Yuva3_Umra" ColumnName="Yuva3_Umra" />
+          <ScalarProperty Name="Yuva3_Name" ColumnName="Yuva3_Name" />
+          <ScalarProperty Name="Yuva2_Role" ColumnName="Yuva2_Role" />
+          <ScalarProperty Name="Yuva2_TeamCount" ColumnName="Yuva2_TeamCount" />
+          <ScalarProperty Name="Yuva2_Jaati" ColumnName="Yuva2_Jaati" />
+          <ScalarProperty Name="Yuva2_Mobile" ColumnName="Yuva2_Mobile" />
+          <ScalarProperty Name="Yuva2_Umra" ColumnName="Yuva2_Umra" />
+          <ScalarProperty Name="Yuva2_Name" ColumnName="Yuva2_Name" />
+          <ScalarProperty Name="Yuva1_Role" ColumnName="Yuva1_Role" />
+          <ScalarProperty Name="Yuva1_TeamCount" ColumnName="Yuva1_TeamCount" />
+          <ScalarProperty Name="Yuva1_Jaati" ColumnName="Yuva1_Jaati" />
+          <ScalarProperty Name="Yuva1_Mobile" ColumnName="Yuva1_Mobile" />
+          <ScalarProperty Name="Yuva1_Umra" ColumnName="Yuva1_Umra" />
+          <ScalarProperty Name="Yuva1_Name" ColumnName="Yuva1_Name" />
+          <ScalarProperty Name="JP_Varsh" ColumnName="JP_Varsh" />
+          <ScalarProperty Name="JP3rd_Mobile" ColumnName="JP3rd_Mobile" />
+          <ScalarProperty Name="JP3rd_Jaati" ColumnName="JP3rd_Jaati" />
+          <ScalarProperty Name="JP3rd_Name" ColumnName="JP3rd_Name" />
+          <ScalarProperty Name="JP2nd_Mobile" ColumnName="JP2nd_Mobile" />
+          <ScalarProperty Name="JP2nd_Jaati" ColumnName="JP2nd_Jaati" />
+          <ScalarProperty Name="JP2nd_Name" ColumnName="JP2nd_Name" />
+          <ScalarProperty Name="JP1st_Mobile" ColumnName="JP1st_Mobile" />
+          <ScalarProperty Name="JP1st_Jaati" ColumnName="JP1st_Jaati" />
+          <ScalarProperty Name="JP1st_Name" ColumnName="JP1st_Name" />
+          <ScalarProperty Name="Pradhan3rd_Mobile" ColumnName="Pradhan3rd_Mobile" />
+          <ScalarProperty Name="Pradhan3rd_Jaati" ColumnName="Pradhan3rd_Jaati" />
+          <ScalarProperty Name="Pradhan3rd_Name" ColumnName="Pradhan3rd_Name" />
+          <ScalarProperty Name="Pradhan2nd_Mobile" ColumnName="Pradhan2nd_Mobile" />
+          <ScalarProperty Name="Pradhan2nd_Jaati" ColumnName="Pradhan2nd_Jaati" />
+          <ScalarProperty Name="Pradhan2nd_Name" ColumnName="Pradhan2nd_Name" />
+          <ScalarProperty Name="Pradhan1st_Mobile" ColumnName="Pradhan1st_Mobile" />
+          <ScalarProperty Name="Pradhan1st_Jaati" ColumnName="Pradhan1st_Jaati" />
+          <ScalarProperty Name="Pradhan1st_Name" ColumnName="Pradhan1st_Name" />
+          <ScalarProperty Name="Anya_Caste" ColumnName="Anya_Caste" />
+          <ScalarProperty Name="Alpasankhyak" ColumnName="Alpasankhyak" />
+          <ScalarProperty Name="OBC" ColumnName="OBC" />
+          <ScalarProperty Name="Dalit" ColumnName="Dalit" />
+          <ScalarProperty Name="Gujjar" ColumnName="Gujjar" />
+          <ScalarProperty Name="Jaat" ColumnName="Jaat" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="SurveyEmployeeId" ColumnName="SurveyEmployeeId" />
+          <ScalarProperty Name="VillageId" ColumnName="VillageId" />
+          <ScalarProperty Name="BoothNo" ColumnName="BoothNo" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_JanmatSurvey">
+      <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_JanmatSurvey">
+        <MappingFragment StoreEntitySet="tbl_JanmatSurvey">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="TotalVotesInHouse" ColumnName="TotalVotesInHouse" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="CasteCategory" ColumnName="CasteCategory" />
+          <ScalarProperty Name="DecisionMakerMobile" ColumnName="DecisionMakerMobile" />
+          <ScalarProperty Name="DecisionMakerProfession" ColumnName="DecisionMakerProfession" />
+          <ScalarProperty Name="DecisionMakerName" ColumnName="DecisionMakerName" />
+          <ScalarProperty Name="VoteDecisionBy" ColumnName="VoteDecisionBy" />
+          <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="AgeGroup" ColumnName="AgeGroup" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="VoterId" ColumnName="VoterId" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+          <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+          <ScalarProperty Name="BoothId" ColumnName="BoothId" />
+          <ScalarProperty Name="PanchayatName" ColumnName="PanchayatName" />
+          <ScalarProperty Name="PanchayatId" ColumnName="PanchayatId" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

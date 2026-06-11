@@ -1,0 +1,316 @@
+﻿
+@{
+    ViewBag.Title = "AddSurveyer";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>AddSurveyer</h2>
+
+
+<div class="page-wrapper">
+
+    <!-- Start Content -->
+    <div class="content pb-0">
+
+
+
+        <form method="post" action="/Admin/SurveyForm" enctype="multipart/form-data">
+
+            <div class="row">
+
+                <div class="col-xl-12">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h5 class="card-title">Survey Employee Form</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <!-- Full Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" name="FullName" class="form-control"
+                                               placeholder="Enter Full Name">
+                                    </div>
+                                </div>
+
+                                <!-- Father Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Father Name</label>
+                                        <input type="text" name="FatherName" class="form-control"
+                                               placeholder="Enter Father Name">
+                                    </div>
+                                </div>
+
+
+                                <!-- Mobile Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Mobile Number</label>
+
+                                        <input type="text"
+                                               name="MobileNumber"
+                                               class="form-control"
+                                               placeholder="Enter Mobile Number"
+                                               maxlength="10"
+                                               minlength="10"
+                                               pattern="[6-9]{1}[0-9]{9}"
+                                               title="Mobile number must be 10 digits and start with 6-9"
+                                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <!-- Alternate Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Alternate Number</label>
+
+                                        <input type="text"
+                                               name="AlternateNumber"
+                                               class="form-control"
+                                               placeholder="Enter Alternate Number"
+                                               maxlength="10"
+                                               minlength="10"
+                                               pattern="[6-9]{1}[0-9]{9}"
+                                               title="Alternate number must be 10 digits and start with 6-9"
+                                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="Email" class="form-control"
+                                               placeholder="Enter Email">
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Address</label>
+                                        <textarea name="Address" class="form-control" rows="1"
+                                                  placeholder="Enter Address"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- State -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">State</label>
+
+                                        <select name="State" class="form-select">
+                                            <option value="">Select State</option>
+
+                                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                            <option value="Assam">Assam</option>
+                                            <option value="Bihar">Bihar</option>
+                                            <option value="Chandigarh">Chandigarh</option>
+                                            <option value="Chhattisgarh">Chhattisgarh</option>
+                                            <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Goa">Goa</option>
+                                            <option value="Gujarat">Gujarat</option>
+                                            <option value="Haryana">Haryana</option>
+                                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                            <option value="Jharkhand">Jharkhand</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Kerala">Kerala</option>
+                                            <option value="Ladakh">Ladakh</option>
+                                            <option value="Lakshadweep">Lakshadweep</option>
+                                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Manipur">Manipur</option>
+                                            <option value="Meghalaya">Meghalaya</option>
+                                            <option value="Mizoram">Mizoram</option>
+                                            <option value="Nagaland">Nagaland</option>
+                                            <option value="Odisha">Odisha</option>
+                                            <option value="Puducherry">Puducherry</option>
+                                            <option value="Punjab">Punjab</option>
+                                            <option value="Rajasthan">Rajasthan</option>
+                                            <option value="Sikkim">Sikkim</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Telangana">Telangana</option>
+                                            <option value="Tripura">Tripura</option>
+                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                            <option value="Uttarakhand">Uttarakhand</option>
+                                            <option value="West Bengal">West Bengal</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+
+                                <!-- District -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">District</label>
+                                        <input type="text" name="District" class="form-control"
+                                               placeholder="Enter District">
+                                    </div>
+                                </div>
+
+                                <!-- Aadhaar Image -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Aadhaar Card Image</label>
+                                        <input type="file"
+                                               name="AdharImageFile"
+                                               class="form-control"
+                                               accept=".jpg,.jpeg,.png,.pdf">
+                                    </div>
+                                </div>
+
+                                <!-- PAN Card Image -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">PAN Card Image</label>
+                                        <input type="file"
+                                               name="PanImageFile"
+                                               class="form-control"
+                                               accept=".jpg,.jpeg,.png,.pdf">
+                                    </div>
+                                </div>
+
+                                <!-- Voter ID Image -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Voter ID Image</label>
+                                        <input type="file"
+                                               name="VoterIdImageFile"
+                                               class="form-control"
+                                               accept=".jpg,.jpeg,.png,.pdf">
+                                    </div>
+                                </div>
+
+                                <!-- Driving License Image -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Driving License Image</label>
+                                        <input type="file"
+                                               name="DrivingLicenseImageFile"
+                                               class="form-control"
+                                               accept=".jpg,.jpeg,.png,.pdf">
+                                    </div>
+                                </div>
+
+                                <!-- Aadhaar Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Aadhaar Number</label>
+
+                                        <input type="text"
+                                               name="AadhaarNumber"
+                                               class="form-control"
+                                               placeholder="Enter Aadhaar Number"
+                                               maxlength="12"
+                                               minlength="12"
+                                               pattern="[0-9]{12}"
+                                               title="Aadhaar number must be 12 digits"
+                                               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12)">
+                                    </div>
+                                </div>
+
+                                <!-- Voter ID -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Voter ID</label>
+                                        <input type="text" name="VoterID" class="form-control"
+                                               placeholder="Enter Voter ID">
+                                    </div>
+                                </div>
+
+
+                                <!-- Photo Upload -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Photo Upload</label>
+                                        <input type="file" name="UserImage" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Joining Date -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Joining Date</label>
+                                        <input type="date" name="JoiningDate" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" name="Password" class="form-control"
+                                               placeholder="Enter Password">
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="col-lg-12">
+                                    <div class="d-flex justify-content-end gap-2">
+
+                                        <!-- List Button -->
+                                        <!-- Submit Button -->
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="ti ti-device-floppy"></i> Submit
+                                        </button>
+                                        <a href="/Admin/SurveyerList" class="btn btn-info">
+                                            <i class="ti ti-list"></i> View List
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '@TempData["SuccessMessage"]',
+            confirmButtonColor: '#3085d6'
+        });
+            </script>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: '@TempData["ErrorMessage"]',
+            confirmButtonColor: '#d33'
+        });
+            </script>
+        }
+    </div>
+
+
+</div>

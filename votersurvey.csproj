@@ -1,0 +1,1557 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DEA31B19-E9D0-4647-B270-04C5C86BD07A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>votersurvey</RootNamespace>
+    <AssemblyName>votersurvey</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44303</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Webpages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Webpages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.Webpages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="assets\css\bootstrap.min.css" />
+    <Content Include="assets\css\bootstrap.rtl.min.css" />
+    <Content Include="assets\css\style.css" />
+    <Content Include="assets\img\apple-icon.png" />
+    <Content Include="assets\img\authentication\email-bg.jpg" />
+    <Content Include="assets\img\authentication\error-404.png" />
+    <Content Include="assets\img\authentication\error-500.png" />
+    <Content Include="assets\img\authentication\forgot-bg.jpg" />
+    <Content Include="assets\img\authentication\login-bg.jpg" />
+    <Content Include="assets\img\authentication\maintenance-img.png" />
+    <Content Include="assets\img\authentication\register-bg.jpg" />
+    <Content Include="assets\img\authentication\reset-bg.jpg" />
+    <Content Include="assets\img\authentication\success-bg.jpg" />
+    <Content Include="assets\img\authentication\verification-bg.jpg" />
+    <Content Include="assets\img\authentication\VoteImage.jpg" />
+    <Content Include="assets\img\authentication\voterImg.jpg" />
+    <Content Include="assets\img\bg\chat-bg.png" />
+    <Content Include="assets\img\bg\progress-bg.png" />
+    <Content Include="assets\img\blogs\blog-1.jpg" />
+    <Content Include="assets\img\blogs\blog-2.jpg" />
+    <Content Include="assets\img\blogs\blog-3.jpg" />
+    <Content Include="assets\img\blogs\blog-4.jpg" />
+    <Content Include="assets\img\blogs\blog-5.jpg" />
+    <Content Include="assets\img\blogs\blog-6.jpg" />
+    <Content Include="assets\img\blogs\blog-7.jpg" />
+    <Content Include="assets\img\blogs\blog-8.jpg" />
+    <Content Include="assets\img\blogs\blog-9.jpg" />
+    <Content Include="assets\img\blogs\blog-details-1.jpg" />
+    <Content Include="assets\img\company\company-01.svg" />
+    <Content Include="assets\img\company\company-02.svg" />
+    <Content Include="assets\img\company\company-03.svg" />
+    <Content Include="assets\img\company\company-04.svg" />
+    <Content Include="assets\img\company\company-05.svg" />
+    <Content Include="assets\img\company\company-06.svg" />
+    <Content Include="assets\img\company\company-07.svg" />
+    <Content Include="assets\img\company\company-08.svg" />
+    <Content Include="assets\img\company\company-09.svg" />
+    <Content Include="assets\img\company\company-10.svg" />
+    <Content Include="assets\img\company\company-11.svg" />
+    <Content Include="assets\img\favicon.png" />
+    <Content Include="assets\img\flags\ae.svg" />
+    <Content Include="assets\img\flags\brazil.svg" />
+    <Content Include="assets\img\flags\ca.png" />
+    <Content Include="assets\img\flags\de.svg" />
+    <Content Include="assets\img\flags\fr.svg" />
+    <Content Include="assets\img\flags\india.svg" />
+    <Content Include="assets\img\flags\spain.svg" />
+    <Content Include="assets\img\flags\us.svg" />
+    <Content Include="assets\img\icons\apple-logo.svg" />
+    <Content Include="assets\img\icons\arrow-icon.svg" />
+    <Content Include="assets\img\icons\carbon_growth.svg" />
+    <Content Include="assets\img\icons\channel-01.svg" />
+    <Content Include="assets\img\icons\channel-02.svg" />
+    <Content Include="assets\img\icons\channel-03.svg" />
+    <Content Include="assets\img\icons\channel-04.svg" />
+    <Content Include="assets\img\icons\channel-05.svg" />
+    <Content Include="assets\img\icons\channel-06.svg" />
+    <Content Include="assets\img\icons\channel-07.svg" />
+    <Content Include="assets\img\icons\cloud.svg" />
+    <Content Include="assets\img\icons\company-icon-01.svg" />
+    <Content Include="assets\img\icons\company-icon-02.svg" />
+    <Content Include="assets\img\icons\company-icon-03.svg" />
+    <Content Include="assets\img\icons\company-icon-04.svg" />
+    <Content Include="assets\img\icons\company-icon-05.svg" />
+    <Content Include="assets\img\icons\company-icon-06.svg" />
+    <Content Include="assets\img\icons\company-icon-07.svg" />
+    <Content Include="assets\img\icons\company-icon-08.svg" />
+    <Content Include="assets\img\icons\company-icon-09.svg" />
+    <Content Include="assets\img\icons\company-icon-10.svg" />
+    <Content Include="assets\img\icons\company-icon-11.svg" />
+    <Content Include="assets\img\icons\company-icon-12.svg" />
+    <Content Include="assets\img\icons\company-icon-13.svg" />
+    <Content Include="assets\img\icons\company-icon-14.svg" />
+    <Content Include="assets\img\icons\company-icon-15.svg" />
+    <Content Include="assets\img\icons\company-icon-16.svg" />
+    <Content Include="assets\img\icons\conversion-icon.svg" />
+    <Content Include="assets\img\icons\deal-icon.svg" />
+    <Content Include="assets\img\icons\drive.svg" />
+    <Content Include="assets\img\icons\dropbox.svg" />
+    <Content Include="assets\img\icons\elemnt-01.svg" />
+    <Content Include="assets\img\icons\elemnt-02.svg" />
+    <Content Include="assets\img\icons\elemnt-03.svg" />
+    <Content Include="assets\img\icons\elemnt-04.svg" />
+    <Content Include="assets\img\icons\facebook-logo.svg" />
+    <Content Include="assets\img\icons\feeds-01.svg" />
+    <Content Include="assets\img\icons\feeds-02.svg" />
+    <Content Include="assets\img\icons\feeds-03.svg" />
+    <Content Include="assets\img\icons\feeds-04.svg" />
+    <Content Include="assets\img\icons\file-01.svg" />
+    <Content Include="assets\img\icons\file-02.svg" />
+    <Content Include="assets\img\icons\file-03.svg" />
+    <Content Include="assets\img\icons\file-04.svg" />
+    <Content Include="assets\img\icons\file-05.svg" />
+    <Content Include="assets\img\icons\file.svg" />
+    <Content Include="assets\img\icons\fluent_arrow.svg" />
+    <Content Include="assets\img\icons\folder-icon.svg" />
+    <Content Include="assets\img\icons\gateway-01.svg" />
+    <Content Include="assets\img\icons\gateway-02.svg" />
+    <Content Include="assets\img\icons\gateway-03.svg" />
+    <Content Include="assets\img\icons\google-icon.svg" />
+    <Content Include="assets\img\icons\google-logo.svg" />
+    <Content Include="assets\img\icons\google-meet.svg" />
+    <Content Include="assets\img\icons\half-circle2.svg" />
+    <Content Include="assets\img\icons\half-circle3.svg" />
+    <Content Include="assets\img\icons\half-circle4.svg" />
+    <Content Include="assets\img\icons\half-circle5.svg" />
+    <Content Include="assets\img\icons\hand-icon.svg" />
+    <Content Include="assets\img\icons\image.svg" />
+    <Content Include="assets\img\icons\integration-01.svg" />
+    <Content Include="assets\img\icons\integration-03.svg" />
+    <Content Include="assets\img\icons\integration-04.svg" />
+    <Content Include="assets\img\icons\integration-05.svg" />
+    <Content Include="assets\img\icons\integration-06.svg" />
+    <Content Include="assets\img\icons\invoice-qr.png" />
+    <Content Include="assets\img\icons\kanban-arrow.svg" />
+    <Content Include="assets\img\icons\lead-icon-1.svg" />
+    <Content Include="assets\img\icons\lead-icon-2.svg" />
+    <Content Include="assets\img\icons\lead-icon-3.svg" />
+    <Content Include="assets\img\icons\lead-icon-4.svg" />
+    <Content Include="assets\img\icons\lead-icon-5.svg" />
+    <Content Include="assets\img\icons\lead-icon-6.svg" />
+    <Content Include="assets\img\icons\lead-icon-7.svg" />
+    <Content Include="assets\img\icons\lead-icon-8.svg" />
+    <Content Include="assets\img\icons\lead-icon-9.svg" />
+    <Content Include="assets\img\icons\liked-page-01.svg" />
+    <Content Include="assets\img\icons\liked-page-02.svg" />
+    <Content Include="assets\img\icons\liked-page-03.svg" />
+    <Content Include="assets\img\icons\liked-page-04.svg" />
+    <Content Include="assets\img\icons\lost-deal-01.svg" />
+    <Content Include="assets\img\icons\lost-deal-02.svg" />
+    <Content Include="assets\img\icons\lost-deal-03.svg" />
+    <Content Include="assets\img\icons\lost-deal-04.svg" />
+    <Content Include="assets\img\icons\mail-01.svg" />
+    <Content Include="assets\img\icons\mail-02.svg" />
+    <Content Include="assets\img\icons\mail-03.svg" />
+    <Content Include="assets\img\icons\pdf-icon.svg" />
+    <Content Include="assets\img\icons\preference-01.svg" />
+    <Content Include="assets\img\icons\preference-02.svg" />
+    <Content Include="assets\img\icons\preference-03.svg" />
+    <Content Include="assets\img\icons\preference-04.svg" />
+    <Content Include="assets\img\icons\preference-06.svg" />
+    <Content Include="assets\img\icons\preference-07.svg" />
+    <Content Include="assets\img\icons\preference-08.svg" />
+    <Content Include="assets\img\icons\preference-09.svg" />
+    <Content Include="assets\img\icons\preference-10.svg" />
+    <Content Include="assets\img\icons\preference-11.svg" />
+    <Content Include="assets\img\icons\preference-12.svg" />
+    <Content Include="assets\img\icons\profit.svg" />
+    <Content Include="assets\img\icons\revenue-icon.svg" />
+    <Content Include="assets\img\icons\signature-img.svg" />
+    <Content Include="assets\img\icons\storage-icon-01.svg" />
+    <Content Include="assets\img\icons\storage-icon-02.svg" />
+    <Content Include="assets\img\icons\storage.svg" />
+    <Content Include="assets\img\icons\time-icon-1.svg" />
+    <Content Include="assets\img\icons\time-icon-2.svg" />
+    <Content Include="assets\img\icons\time-icon-3.svg" />
+    <Content Include="assets\img\icons\time-icon-4.svg" />
+    <Content Include="assets\img\icons\time-icon-5.svg" />
+    <Content Include="assets\img\icons\users.svg" />
+    <Content Include="assets\img\icons\xls-icon.svg" />
+    <Content Include="assets\img\logo-small.svg" />
+    <Content Include="assets\img\logo-white.svg" />
+    <Content Include="assets\img\logo.svg" />
+    <Content Include="assets\img\media\email-attach-01.jpg" />
+    <Content Include="assets\img\media\email-attach-02.jpg" />
+    <Content Include="assets\img\media\email-attach-03.jpg" />
+    <Content Include="assets\img\media\email-attach-big-01.jpg" />
+    <Content Include="assets\img\media\email-attach-big-02.jpg" />
+    <Content Include="assets\img\media\email-attach-big-03.jpg" />
+    <Content Include="assets\img\media\img-01.jpg" />
+    <Content Include="assets\img\media\img-02.jpg" />
+    <Content Include="assets\img\media\img-03.jpg" />
+    <Content Include="assets\img\media\img-04.jpg" />
+    <Content Include="assets\img\media\img-05.jpg" />
+    <Content Include="assets\img\media\img-1.jpg" />
+    <Content Include="assets\img\media\img-2.jpg" />
+    <Content Include="assets\img\media\img-3.jpg" />
+    <Content Include="assets\img\media\img-6.jpg" />
+    <Content Include="assets\img\media\img-7.jpg" />
+    <Content Include="assets\img\media\media-35.jpg" />
+    <Content Include="assets\img\payments\payment-1.svg" />
+    <Content Include="assets\img\payments\payment-10.svg" />
+    <Content Include="assets\img\payments\payment-2.svg" />
+    <Content Include="assets\img\payments\payment-3.svg" />
+    <Content Include="assets\img\payments\payment-4.svg" />
+    <Content Include="assets\img\payments\payment-5.svg" />
+    <Content Include="assets\img\payments\payment-6.svg" />
+    <Content Include="assets\img\payments\payment-7.svg" />
+    <Content Include="assets\img\payments\payment-8.svg" />
+    <Content Include="assets\img\payments\payment-9.svg" />
+    <Content Include="assets\img\priority\best.svg" />
+    <Content Include="assets\img\priority\doccure.svg" />
+    <Content Include="assets\img\priority\dream-pos.svg" />
+    <Content Include="assets\img\priority\dreamchat.svg" />
+    <Content Include="assets\img\priority\gig.svg" />
+    <Content Include="assets\img\priority\kofejob.svg" />
+    <Content Include="assets\img\priority\laundry.svg" />
+    <Content Include="assets\img\priority\project-01.svg" />
+    <Content Include="assets\img\priority\project-02.svg" />
+    <Content Include="assets\img\priority\servbook.svg" />
+    <Content Include="assets\img\priority\smarthr.svg" />
+    <Content Include="assets\img\priority\sports.svg" />
+    <Content Include="assets\img\priority\truellysel.svg" />
+    <Content Include="assets\img\priority\truellysell.svg" />
+    <Content Include="assets\img\profiles\avatar-01.jpg" />
+    <Content Include="assets\img\profiles\avatar-02.jpg" />
+    <Content Include="assets\img\profiles\avatar-03.jpg" />
+    <Content Include="assets\img\profiles\avatar-04.jpg" />
+    <Content Include="assets\img\profiles\avatar-05.jpg" />
+    <Content Include="assets\img\profiles\avatar-06.jpg" />
+    <Content Include="assets\img\profiles\avatar-07.jpg" />
+    <Content Include="assets\img\profiles\avatar-08.jpg" />
+    <Content Include="assets\img\profiles\avatar-09.jpg" />
+    <Content Include="assets\img\profiles\avatar-10.jpg" />
+    <Content Include="assets\img\profiles\avatar-11.jpg" />
+    <Content Include="assets\img\profiles\avatar-12.jpg" />
+    <Content Include="assets\img\profiles\avatar-13.jpg" />
+    <Content Include="assets\img\profiles\avatar-14.jpg" />
+    <Content Include="assets\img\profiles\avatar-15.jpg" />
+    <Content Include="assets\img\profiles\avatar-16.jpg" />
+    <Content Include="assets\img\profiles\avatar-17.jpg" />
+    <Content Include="assets\img\profiles\avatar-18.jpg" />
+    <Content Include="assets\img\profiles\avatar-19.jpg" />
+    <Content Include="assets\img\profiles\avatar-20.jpg" />
+    <Content Include="assets\img\profiles\avatar-21.jpg" />
+    <Content Include="assets\img\profiles\avatar-22.jpg" />
+    <Content Include="assets\img\profiles\avatar-23.jpg" />
+    <Content Include="assets\img\profiles\avatar-24.jpg" />
+    <Content Include="assets\img\profiles\avatar-25.jpg" />
+    <Content Include="assets\img\profiles\avatar-26.jpg" />
+    <Content Include="assets\img\profiles\avatar-27.jpg" />
+    <Content Include="assets\img\projects\project-01.svg" />
+    <Content Include="assets\img\projects\project-02.svg" />
+    <Content Include="assets\img\projects\project-03.svg" />
+    <Content Include="assets\img\projects\project-04.svg" />
+    <Content Include="assets\img\projects\project-05.svg" />
+    <Content Include="assets\img\projects\project-06.svg" />
+    <Content Include="assets\img\projects\project-07.svg" />
+    <Content Include="assets\img\projects\project-08.svg" />
+    <Content Include="assets\img\projects\project-09.svg" />
+    <Content Include="assets\img\projects\project-10.svg" />
+    <Content Include="assets\img\social\attachment-03.jpg" />
+    <Content Include="assets\img\social\attachment-04.jpg" />
+    <Content Include="assets\img\social\gallery-01.jpg" />
+    <Content Include="assets\img\social\gallery-02.jpg" />
+    <Content Include="assets\img\social\gallery-03.jpg" />
+    <Content Include="assets\img\social\gallery-04.jpg" />
+    <Content Include="assets\img\social\gallery-big-01.jpg" />
+    <Content Include="assets\img\social\gallery-big-02.jpg" />
+    <Content Include="assets\img\social\gallery-big-03.jpg" />
+    <Content Include="assets\img\social\gallery-big-04.jpg" />
+    <Content Include="assets\img\social\social-feed-01.jpg" />
+    <Content Include="assets\img\social\social-feed-02.jpg" />
+    <Content Include="assets\img\social\social-feed-03.jpg" />
+    <Content Include="assets\img\social\social-feed-04.jpg" />
+    <Content Include="assets\img\social\video.jpg" />
+    <Content Include="assets\img\theme\theme-01.jpg" />
+    <Content Include="assets\img\theme\theme-02.jpg" />
+    <Content Include="assets\img\theme\theme-03.jpg" />
+    <Content Include="assets\img\users\avatar-1.jpg" />
+    <Content Include="assets\img\users\avatar-10.jpg" />
+    <Content Include="assets\img\users\avatar-2.jpg" />
+    <Content Include="assets\img\users\avatar-3.jpg" />
+    <Content Include="assets\img\users\avatar-4.jpg" />
+    <Content Include="assets\img\users\avatar-5.jpg" />
+    <Content Include="assets\img\users\avatar-6.jpg" />
+    <Content Include="assets\img\users\avatar-7.jpg" />
+    <Content Include="assets\img\users\avatar-8.jpg" />
+    <Content Include="assets\img\users\avatar-9.jpg" />
+    <Content Include="assets\img\users\user-01.jpg" />
+    <Content Include="assets\img\users\user-02.jpg" />
+    <Content Include="assets\img\users\user-03.jpg" />
+    <Content Include="assets\img\users\user-04.jpg" />
+    <Content Include="assets\img\users\user-05.jpg" />
+    <Content Include="assets\img\users\user-06.jpg" />
+    <Content Include="assets\img\users\user-07.jpg" />
+    <Content Include="assets\img\users\user-08.jpg" />
+    <Content Include="assets\img\users\user-09.jpg" />
+    <Content Include="assets\img\users\user-10.jpg" />
+    <Content Include="assets\img\users\user-11.jpg" />
+    <Content Include="assets\img\users\user-12.jpg" />
+    <Content Include="assets\img\users\user-13.jpg" />
+    <Content Include="assets\img\users\user-14.jpg" />
+    <Content Include="assets\img\users\user-15.jpg" />
+    <Content Include="assets\img\users\user-16.jpg" />
+    <Content Include="assets\img\users\user-17.jpg" />
+    <Content Include="assets\img\users\user-18.jpg" />
+    <Content Include="assets\img\users\user-21.jpg" />
+    <Content Include="assets\img\users\user-22.jpg" />
+    <Content Include="assets\img\users\user-24.jpg" />
+    <Content Include="assets\img\users\user-25.jpg" />
+    <Content Include="assets\img\users\user-31.jpg" />
+    <Content Include="assets\img\users\user-39.jpg" />
+    <Content Include="assets\img\users\user-40.jpg" />
+    <Content Include="assets\json\activity-calls.js" />
+    <Content Include="assets\json\activity-list.js" />
+    <Content Include="assets\json\activity-mail.js" />
+    <Content Include="assets\json\activity-meeting.js" />
+    <Content Include="assets\json\activity-task.js" />
+    <Content Include="assets\json\analytic-company.js" />
+    <Content Include="assets\json\analytic-contact.js" />
+    <Content Include="assets\json\analytic-deal.js" />
+    <Content Include="assets\json\applied-discount-log.js" />
+    <Content Include="assets\json\attendance-list.js" />
+    <Content Include="assets\json\attendance-summary-report.js" />
+    <Content Include="assets\json\blog-comment-list.js" />
+    <Content Include="assets\json\calls-list.js" />
+    <Content Include="assets\json\campaign-archieve.js" />
+    <Content Include="assets\json\campaign-complete.js" />
+    <Content Include="assets\json\campaign-list.js" />
+    <Content Include="assets\json\categories-list.js" />
+    <Content Include="assets\json\cities-list.js" />
+    <Content Include="assets\json\companies-list.js" />
+    <Content Include="assets\json\company-reports.js" />
+    <Content Include="assets\json\contact-messages-list.js" />
+    <Content Include="assets\json\contact-reports.js" />
+    <Content Include="assets\json\contact-stage.js" />
+    <Content Include="assets\json\contacts-list.js" />
+    <Content Include="assets\json\contract-renewal.js" />
+    <Content Include="assets\json\contract-report.js" />
+    <Content Include="assets\json\contracts-list.js" />
+    <Content Include="assets\json\countries-list.js" />
+    <Content Include="assets\json\dashboard.js" />
+    <Content Include="assets\json\deal-aging-list.js" />
+    <Content Include="assets\json\deal-conversion-report.js" />
+    <Content Include="assets\json\deal-list.js" />
+    <Content Include="assets\json\deal-reports.js" />
+    <Content Include="assets\json\deals-project.js" />
+    <Content Include="assets\json\delete-request.js" />
+    <Content Include="assets\json\departments-list.js" />
+    <Content Include="assets\json\device-management.js" />
+    <Content Include="assets\json\discount-rules-settings.js" />
+    <Content Include="assets\json\email-campaign-archieved.js" />
+    <Content Include="assets\json\email-campaign-completed.js" />
+    <Content Include="assets\json\email-engagement.js" />
+    <Content Include="assets\json\email-marketing.js" />
+    <Content Include="assets\json\emailcampaingn-list.js" />
+    <Content Include="assets\json\estimation-report.js" />
+    <Content Include="assets\json\faq-list.js" />
+    <Content Include="assets\json\growth-overview-list.js" />
+    <Content Include="assets\json\holidays-list.js" />
+    <Content Include="assets\json\industry-list.js" />
+    <Content Include="assets\json\invitations-list.js" />
+    <Content Include="assets\json\language-web.js" />
+    <Content Include="assets\json\lead-aging-report.js" />
+    <Content Include="assets\json\lead-conversion-time-report.js" />
+    <Content Include="assets\json\lead-project.js" />
+    <Content Include="assets\json\leads-list.js" />
+    <Content Include="assets\json\leads-reports.js" />
+    <Content Include="assets\json\leadsfunnel-list.js" />
+    <Content Include="assets\json\leave-balance-summary-report.js" />
+    <Content Include="assets\json\leave-request-list.js" />
+    <Content Include="assets\json\login-history.js" />
+    <Content Include="assets\json\lost-deal-analysis.js" />
+    <Content Include="assets\json\manage-users-list.js" />
+    <Content Include="assets\json\milestone.js" />
+    <Content Include="assets\json\opportunities-list.js" />
+    <Content Include="assets\json\pages-list.js" />
+    <Content Include="assets\json\payments-list.js" />
+    <Content Include="assets\json\pipeline-list.js" />
+    <Content Include="assets\json\pipeline-stage.js" />
+    <Content Include="assets\json\products-list.js" />
+    <Content Include="assets\json\project-list.js" />
+    <Content Include="assets\json\project-reports.js" />
+    <Content Include="assets\json\proposal-conversion-rate.js" />
+    <Content Include="assets\json\proposal-report.js" />
+    <Content Include="assets\json\proposals-list.js" />
+    <Content Include="assets\json\quotations-list.js" />
+    <Content Include="assets\json\reason-list.js" />
+    <Content Include="assets\json\recent-project.js" />
+    <Content Include="assets\json\revenue-report.js" />
+    <Content Include="assets\json\roles-list.js" />
+    <Content Include="assets\json\sales-order-list.js" />
+    <Content Include="assets\json\sales-rep-comparision-report.js" />
+    <Content Include="assets\json\sales-target-breakdown-settings.js" />
+    <Content Include="assets\json\sales-target-list.js" />
+    <Content Include="assets\json\sales-target-settings.js" />
+    <Content Include="assets\json\sales-target-team.js" />
+    <Content Include="assets\json\sales-target-teams-settings.js" />
+    <Content Include="assets\json\smscampaingn-archieved.js" />
+    <Content Include="assets\json\smscampaingn-completed.js" />
+    <Content Include="assets\json\smscampaingn-list.js" />
+    <Content Include="assets\json\social-campaign-archieved.js" />
+    <Content Include="assets\json\social-campaign-completed.js" />
+    <Content Include="assets\json\social-campaign.js" />
+    <Content Include="assets\json\source-list.js" />
+    <Content Include="assets\json\staff-directory-list.js" />
+    <Content Include="assets\json\states-list.js" />
+    <Content Include="assets\json\support-tickets.js" />
+    <Content Include="assets\json\tags-list.js" />
+    <Content Include="assets\json\team-performance-report.js" />
+    <Content Include="assets\json\teams-list.js" />
+    <Content Include="assets\json\testimonials-list.js" />
+    <Content Include="assets\json\tickets-list.js" />
+    <Content Include="assets\json\timesheet.js" />
+    <Content Include="assets\json\transactions-list.js" />
+    <Content Include="assets\json\usage-metrices.js" />
+    <Content Include="assets\json\user-activity-logs.js" />
+    <Content Include="assets\json\user-activity-report.js" />
+    <Content Include="assets\json\user-login-report.js" />
+    <Content Include="assets\json\whatsapp-campaign-archieved.js" />
+    <Content Include="assets\json\whatsapp-campaign-completed.js" />
+    <Content Include="assets\json\whatsapp-campaign.js" />
+    <Content Include="assets\js\bootstrap-datetimepicker.min.js" />
+    <Content Include="assets\js\bootstrap.bundle.min.js" />
+    <Content Include="assets\js\chat.js" />
+    <Content Include="assets\js\clipboard.js" />
+    <Content Include="assets\js\dragula.js" />
+    <Content Include="assets\js\email.js" />
+    <Content Include="assets\js\form-fileupload.js" />
+    <Content Include="assets\js\form-quill.js" />
+    <Content Include="assets\js\form-quilljs.js" />
+    <Content Include="assets\js\form-wizard.js" />
+    <Content Include="assets\js\jquery-3.7.1.min.js" />
+    <Content Include="assets\js\jquery-ui.min.js" />
+    <Content Include="assets\js\jquery.ui.touch-punch.min.js" />
+    <Content Include="assets\js\moment.min.js" />
+    <Content Include="assets\js\profile-upload.js" />
+    <Content Include="assets\js\ratings.html" />
+    <Content Include="assets\js\script.js" />
+    <Content Include="assets\js\sweetalerts.js" />
+    <Content Include="assets\js\theme-script.js" />
+    <Content Include="assets\js\todo.js" />
+    <Content Include="assets\plugins\apexchart\apexcharts.min.js" />
+    <Content Include="assets\plugins\apexchart\chart-data.js" />
+    <Content Include="assets\plugins\bootstrap-tagsinput\bootstrap-tagsinput.js" />
+    <Content Include="assets\plugins\c3-chart\c3.min.css" />
+    <Content Include="assets\plugins\c3-chart\c3.min.js" />
+    <Content Include="assets\plugins\c3-chart\chart-data.js" />
+    <Content Include="assets\plugins\c3-chart\d3.v5.min.js" />
+    <Content Include="assets\plugins\chartjs\chart-data.js" />
+    <Content Include="assets\plugins\chartjs\chart.min.js" />
+    <Content Include="assets\plugins\choices.js\public\assets\scripts\choices.min.js" />
+    <Content Include="assets\plugins\choices.js\public\assets\styles\choices.min.css" />
+    <Content Include="assets\plugins\clipboard\clipboard.min.js" />
+    <Content Include="assets\plugins\datatables\css\dataTables.bootstrap5.min.css" />
+    <Content Include="assets\plugins\datatables\js\dataTables.bootstrap5.min.js" />
+    <Content Include="assets\plugins\datatables\js\jquery.dataTables.min.js" />
+    <Content Include="assets\plugins\daterangepicker\daterangepicker.css" />
+    <Content Include="assets\plugins\daterangepicker\daterangepicker.js" />
+    <Content Include="assets\plugins\dragula\dragula.min.js" />
+    <Content Include="assets\plugins\dropzone\dropzone-min.js" />
+    <Content Include="assets\plugins\fancybox\jquery.fancybox.min.css" />
+    <Content Include="assets\plugins\fancybox\jquery.fancybox.min.js" />
+    <Content Include="assets\plugins\flatpickr\flatpickr.min.css" />
+    <Content Include="assets\plugins\flatpickr\flatpickr.min.js" />
+    <Content Include="assets\plugins\fontawesome\css\all.min.css" />
+    <Content Include="assets\plugins\fontawesome\css\fontawesome.min.css" />
+    <Content Include="assets\plugins\fullcalendar\calendar-data.js" />
+    <Content Include="assets\plugins\fullcalendar\index.global.min.js" />
+    <Content Include="assets\plugins\icons\bootstrap\bootstrap-icons.min.css" />
+    <Content Include="assets\plugins\icons\feather\feather.css" />
+    <Content Include="assets\plugins\icons\flags\flags.css" />
+    <Content Include="assets\plugins\icons\flags\flags\ad.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ae.png" />
+    <Content Include="assets\plugins\icons\flags\flags\af.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ag.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ai.png" />
+    <Content Include="assets\plugins\icons\flags\flags\al.png" />
+    <Content Include="assets\plugins\icons\flags\flags\am.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ao.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ar.png" />
+    <Content Include="assets\plugins\icons\flags\flags\as.png" />
+    <Content Include="assets\plugins\icons\flags\flags\at.png" />
+    <Content Include="assets\plugins\icons\flags\flags\au.png" />
+    <Content Include="assets\plugins\icons\flags\flags\aw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ax.png" />
+    <Content Include="assets\plugins\icons\flags\flags\az.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ba.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bb.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bd.png" />
+    <Content Include="assets\plugins\icons\flags\flags\be.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bh.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bi.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bj.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bo.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bq.png" />
+    <Content Include="assets\plugins\icons\flags\flags\br.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bs.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\by.png" />
+    <Content Include="assets\plugins\icons\flags\flags\bz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ca.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cd.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ch.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ci.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ck.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\co.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cx.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cy.png" />
+    <Content Include="assets\plugins\icons\flags\flags\cz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\de.png" />
+    <Content Include="assets\plugins\icons\flags\flags\dj.png" />
+    <Content Include="assets\plugins\icons\flags\flags\dk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\dm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\do.png" />
+    <Content Include="assets\plugins\icons\flags\flags\dz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ec.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ee.png" />
+    <Content Include="assets\plugins\icons\flags\flags\eg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\er.png" />
+    <Content Include="assets\plugins\icons\flags\flags\es.png" />
+    <Content Include="assets\plugins\icons\flags\flags\et.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fi.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fj.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fo.png" />
+    <Content Include="assets\plugins\icons\flags\flags\fr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ga.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gb.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gd.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ge.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gh.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gi.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gp.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gq.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gs.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\gy.png" />
+    <Content Include="assets\plugins\icons\flags\flags\hk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\hn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\hr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ht.png" />
+    <Content Include="assets\plugins\icons\flags\flags\hu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\id.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ie.png" />
+    <Content Include="assets\plugins\icons\flags\flags\il.png" />
+    <Content Include="assets\plugins\icons\flags\flags\im.png" />
+    <Content Include="assets\plugins\icons\flags\flags\in.png" />
+    <Content Include="assets\plugins\icons\flags\flags\io.png" />
+    <Content Include="assets\plugins\icons\flags\flags\iq.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ir.png" />
+    <Content Include="assets\plugins\icons\flags\flags\is.png" />
+    <Content Include="assets\plugins\icons\flags\flags\it.png" />
+    <Content Include="assets\plugins\icons\flags\flags\je.png" />
+    <Content Include="assets\plugins\icons\flags\flags\jm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\jo.png" />
+    <Content Include="assets\plugins\icons\flags\flags\jp.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ke.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kh.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ki.png" />
+    <Content Include="assets\plugins\icons\flags\flags\km.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kp.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ky.png" />
+    <Content Include="assets\plugins\icons\flags\flags\kz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\la.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lb.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\li.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ls.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\lv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ly.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ma.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\md.png" />
+    <Content Include="assets\plugins\icons\flags\flags\me.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mh.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ml.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mo.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mp.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mq.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ms.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mx.png" />
+    <Content Include="assets\plugins\icons\flags\flags\my.png" />
+    <Content Include="assets\plugins\icons\flags\flags\mz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\na.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ne.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ng.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ni.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\no.png" />
+    <Content Include="assets\plugins\icons\flags\flags\np.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\nz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\om.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pa.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pe.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ph.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ps.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\pw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\py.png" />
+    <Content Include="assets\plugins\icons\flags\flags\qa.png" />
+    <Content Include="assets\plugins\icons\flags\flags\re.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ro.png" />
+    <Content Include="assets\plugins\icons\flags\flags\rs.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ru.png" />
+    <Content Include="assets\plugins\icons\flags\flags\rw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sa.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sb.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sd.png" />
+    <Content Include="assets\plugins\icons\flags\flags\se.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sh.png" />
+    <Content Include="assets\plugins\icons\flags\flags\si.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\so.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ss.png" />
+    <Content Include="assets\plugins\icons\flags\flags\st.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sx.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sy.png" />
+    <Content Include="assets\plugins\icons\flags\flags\sz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\td.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\th.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tj.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tk.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tl.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\to.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tr.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tv.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tw.png" />
+    <Content Include="assets\plugins\icons\flags\flags\tz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ua.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ug.png" />
+    <Content Include="assets\plugins\icons\flags\flags\um.png" />
+    <Content Include="assets\plugins\icons\flags\flags\us.png" />
+    <Content Include="assets\plugins\icons\flags\flags\uy.png" />
+    <Content Include="assets\plugins\icons\flags\flags\uz.png" />
+    <Content Include="assets\plugins\icons\flags\flags\va.png" />
+    <Content Include="assets\plugins\icons\flags\flags\vc.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ve.png" />
+    <Content Include="assets\plugins\icons\flags\flags\vg.png" />
+    <Content Include="assets\plugins\icons\flags\flags\vi.png" />
+    <Content Include="assets\plugins\icons\flags\flags\vn.png" />
+    <Content Include="assets\plugins\icons\flags\flags\vu.png" />
+    <Content Include="assets\plugins\icons\flags\flags\wf.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ws.png" />
+    <Content Include="assets\plugins\icons\flags\flags\ye.png" />
+    <Content Include="assets\plugins\icons\flags\flags\yt.png" />
+    <Content Include="assets\plugins\icons\flags\flags\za.png" />
+    <Content Include="assets\plugins\icons\flags\flags\zm.png" />
+    <Content Include="assets\plugins\icons\flags\flags\zw.png" />
+    <Content Include="assets\plugins\icons\ionic\ionicons.css" />
+    <Content Include="assets\plugins\icons\pe7\pe-icon-7.css" />
+    <Content Include="assets\plugins\icons\remix\remixicon.css" />
+    <Content Include="assets\plugins\icons\themify\themify.css" />
+    <Content Include="assets\plugins\icons\typicons\typicons.css" />
+    <Content Include="assets\plugins\icons\weather\weathericons.css" />
+    <Content Include="assets\plugins\inputmask\inputmask.min.js" />
+    <Content Include="assets\plugins\intltelinput\css\demo.css" />
+    <Content Include="assets\plugins\intltelinput\css\intlTelInput.css" />
+    <Content Include="assets\plugins\intltelinput\img\flags%402x.png" />
+    <Content Include="assets\plugins\intltelinput\img\flags.png" />
+    <Content Include="assets\plugins\intltelinput\js\intlTelInput.js" />
+    <Content Include="assets\plugins\ion-rangeslider\css\ion.rangeSlider.min.css" />
+    <Content Include="assets\plugins\ion-rangeslider\js\custom-rangeslider.js" />
+    <Content Include="assets\plugins\ion-rangeslider\js\ion.rangeSlider.min.js" />
+    <Content Include="assets\plugins\lightbox\glightbox.min.css" />
+    <Content Include="assets\plugins\lightbox\glightbox.min.js" />
+    <Content Include="assets\plugins\lightbox\lightbox.js" />
+    <Content Include="assets\plugins\material\materialdesignicons.css" />
+    <Content Include="assets\plugins\morris\chart-data.js" />
+    <Content Include="assets\plugins\morris\morris.css" />
+    <Content Include="assets\plugins\morris\morris.min.js" />
+    <Content Include="assets\plugins\morris\raphael-min.js" />
+    <Content Include="assets\plugins\peity\chart-data.js" />
+    <Content Include="assets\plugins\peity\jquery.peity.min.js" />
+    <Content Include="assets\plugins\quill\quill.bubble.css" />
+    <Content Include="assets\plugins\quill\quill.core.css" />
+    <Content Include="assets\plugins\quill\quill.min.js" />
+    <Content Include="assets\plugins\quill\quill.snow.css" />
+    <Content Include="assets\plugins\rater-js\activities.html" />
+    <Content Include="assets\plugins\rater-js\analytics.html" />
+    <Content Include="assets\plugins\rater-js\appearance-settings.html" />
+    <Content Include="assets\plugins\rater-js\applied-discount-log.html" />
+    <Content Include="assets\plugins\rater-js\assets\css\bootstrap.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\css\style.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\apple-icon.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\company\company-01.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\company\company-02.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\company\company-09.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\company\company-10.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\company\company-11.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\favicon.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\company-icon-01.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\company-icon-02.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\company-icon-03.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\company-icon-04.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\company-icon-05.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\conversion-icon.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\deal-icon.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\icons\revenue-icon.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\logo-small.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\logo-white.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\logo.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\profiles\avatar-01.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\profiles\avatar-03.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\profiles\avatar-05.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\profiles\avatar-08.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\profiles\avatar-12.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\users\user-01.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\users\user-12.html" />
+    <Content Include="assets\plugins\rater-js\assets\img\users\user-40.html" />
+    <Content Include="assets\plugins\rater-js\assets\js\bootstrap.bundle.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\js\jquery-3.7.1.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\js\moment.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\js\theme-script.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\apexchart\apexcharts.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\apexchart\chart-data.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\datatables\css\dataTables.bootstrap5.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\datatables\js\dataTables.bootstrap5.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\datatables\js\jquery.dataTables.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\daterangepicker\daterangepicker-2.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\daterangepicker\daterangepicker.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\simplebar\simplebar.min-2.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\simplebar\simplebar.min.html" />
+    <Content Include="assets\plugins\rater-js\assets\plugins\tabler-icons\tabler-icons.min.html" />
+    <Content Include="assets\plugins\rater-js\attendance-summary-report.html" />
+    <Content Include="assets\plugins\rater-js\attendance.html" />
+    <Content Include="assets\plugins\rater-js\audio-call.html" />
+    <Content Include="assets\plugins\rater-js\ban-ip-address.html" />
+    <Content Include="assets\plugins\rater-js\bank-accounts.html" />
+    <Content Include="assets\plugins\rater-js\blank-page.html" />
+    <Content Include="assets\plugins\rater-js\blog-categories.html" />
+    <Content Include="assets\plugins\rater-js\blog-comments.html" />
+    <Content Include="assets\plugins\rater-js\blog-tags.html" />
+    <Content Include="assets\plugins\rater-js\blogs.html" />
+    <Content Include="assets\plugins\rater-js\calendar.html" />
+    <Content Include="assets\plugins\rater-js\call-history.html" />
+    <Content Include="assets\plugins\rater-js\calls.html" />
+    <Content Include="assets\plugins\rater-js\campaign.html" />
+    <Content Include="assets\plugins\rater-js\chart-apex.html" />
+    <Content Include="assets\plugins\rater-js\chart-c3.html" />
+    <Content Include="assets\plugins\rater-js\chart-flot.html" />
+    <Content Include="assets\plugins\rater-js\chart-js.html" />
+    <Content Include="assets\plugins\rater-js\chart-morris.html" />
+    <Content Include="assets\plugins\rater-js\chart-peity.html" />
+    <Content Include="assets\plugins\rater-js\chat.html" />
+    <Content Include="assets\plugins\rater-js\cities.html" />
+    <Content Include="assets\plugins\rater-js\clear-cache.html" />
+    <Content Include="assets\plugins\rater-js\coming-soon.html" />
+    <Content Include="assets\plugins\rater-js\companies.html" />
+    <Content Include="assets\plugins\rater-js\company-details.html" />
+    <Content Include="assets\plugins\rater-js\company-reports.html" />
+    <Content Include="assets\plugins\rater-js\company-settings.html" />
+    <Content Include="assets\plugins\rater-js\company.html" />
+    <Content Include="assets\plugins\rater-js\connected-apps.html" />
+    <Content Include="assets\plugins\rater-js\contact-messages.html" />
+    <Content Include="assets\plugins\rater-js\contact-reports.html" />
+    <Content Include="assets\plugins\rater-js\contact-stage.html" />
+    <Content Include="assets\plugins\rater-js\contacts.html" />
+    <Content Include="assets\plugins\rater-js\contract-renewal-expiry-report.html" />
+    <Content Include="assets\plugins\rater-js\contract-report.html" />
+    <Content Include="assets\plugins\rater-js\contracts.html" />
+    <Content Include="assets\plugins\rater-js\countries.html" />
+    <Content Include="assets\plugins\rater-js\cronjob.html" />
+    <Content Include="assets\plugins\rater-js\currencies.html" />
+    <Content Include="assets\plugins\rater-js\custom-fields-setting.html" />
+    <Content Include="assets\plugins\rater-js\dashboard.html" />
+    <Content Include="assets\plugins\rater-js\data-tables.html" />
+    <Content Include="assets\plugins\rater-js\database-backup.html" />
+    <Content Include="assets\plugins\rater-js\deal-aging-report.html" />
+    <Content Include="assets\plugins\rater-js\deal-conversion-report.html" />
+    <Content Include="assets\plugins\rater-js\deal-reports.html" />
+    <Content Include="assets\plugins\rater-js\deals-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\deals.html" />
+    <Content Include="assets\plugins\rater-js\delete-request.html" />
+    <Content Include="assets\plugins\rater-js\departments.html" />
+    <Content Include="assets\plugins\rater-js\device-management.html" />
+    <Content Include="assets\plugins\rater-js\discount-rules-settings.html" />
+    <Content Include="assets\plugins\rater-js\domain.html" />
+    <Content Include="assets\plugins\rater-js\email-campaign.html" />
+    <Content Include="assets\plugins\rater-js\email-engagement.html" />
+    <Content Include="assets\plugins\rater-js\email-marketing.html" />
+    <Content Include="assets\plugins\rater-js\email-settings.html" />
+    <Content Include="assets\plugins\rater-js\email-verification.html" />
+    <Content Include="assets\plugins\rater-js\email.html" />
+    <Content Include="assets\plugins\rater-js\error-404.html" />
+    <Content Include="assets\plugins\rater-js\error-500.html" />
+    <Content Include="assets\plugins\rater-js\estimation-report.html" />
+    <Content Include="assets\plugins\rater-js\estimations.html" />
+    <Content Include="assets\plugins\rater-js\executive-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\faq.html" />
+    <Content Include="assets\plugins\rater-js\file-manager.html" />
+    <Content Include="assets\plugins\rater-js\forgot-password.html" />
+    <Content Include="assets\plugins\rater-js\form-basic-inputs.html" />
+    <Content Include="assets\plugins\rater-js\form-checkbox-radios.html" />
+    <Content Include="assets\plugins\rater-js\form-editors.html" />
+    <Content Include="assets\plugins\rater-js\form-fileupload.html" />
+    <Content Include="assets\plugins\rater-js\form-floating-labels.html" />
+    <Content Include="assets\plugins\rater-js\form-grid-gutters.html" />
+    <Content Include="assets\plugins\rater-js\form-horizontal.html" />
+    <Content Include="assets\plugins\rater-js\form-input-groups.html" />
+    <Content Include="assets\plugins\rater-js\form-mask.html" />
+    <Content Include="assets\plugins\rater-js\form-pickers.html" />
+    <Content Include="assets\plugins\rater-js\form-select.html" />
+    <Content Include="assets\plugins\rater-js\form-validation.html" />
+    <Content Include="assets\plugins\rater-js\form-vertical.html" />
+    <Content Include="assets\plugins\rater-js\form-wizard.html" />
+    <Content Include="assets\plugins\rater-js\gdpr-cookies.html" />
+    <Content Include="assets\plugins\rater-js\growth-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\holidays.html" />
+    <Content Include="assets\plugins\rater-js\icon-bootstrap.html" />
+    <Content Include="assets\plugins\rater-js\icon-feather.html" />
+    <Content Include="assets\plugins\rater-js\icon-flag.html" />
+    <Content Include="assets\plugins\rater-js\icon-fontawesome.html" />
+    <Content Include="assets\plugins\rater-js\icon-ionic.html" />
+    <Content Include="assets\plugins\rater-js\icon-material.html" />
+    <Content Include="assets\plugins\rater-js\icon-pe7.html" />
+    <Content Include="assets\plugins\rater-js\icon-remix.html" />
+    <Content Include="assets\plugins\rater-js\icon-simpleline.html" />
+    <Content Include="assets\plugins\rater-js\icon-tabler.html" />
+    <Content Include="assets\plugins\rater-js\icon-themify.html" />
+    <Content Include="assets\plugins\rater-js\icon-typicon.html" />
+    <Content Include="assets\plugins\rater-js\icon-weather.html" />
+    <Content Include="assets\plugins\rater-js\index-2.html" />
+    <Content Include="assets\plugins\rater-js\index.html" />
+    <Content Include="assets\plugins\rater-js\industry.html" />
+    <Content Include="assets\plugins\rater-js\invitations-list.html" />
+    <Content Include="assets\plugins\rater-js\invoice-settings.html" />
+    <Content Include="assets\plugins\rater-js\invoice.html" />
+    <Content Include="assets\plugins\rater-js\invoices.html" />
+    <Content Include="assets\plugins\rater-js\kanban-view.html" />
+    <Content Include="assets\plugins\rater-js\language-settings.html" />
+    <Content Include="assets\plugins\rater-js\layout-dark.html" />
+    <Content Include="assets\plugins\rater-js\layout-fullwidth.html" />
+    <Content Include="assets\plugins\rater-js\layout-hidden.html" />
+    <Content Include="assets\plugins\rater-js\layout-hoverview.html" />
+    <Content Include="assets\plugins\rater-js\layout-mini.html" />
+    <Content Include="assets\plugins\rater-js\layout-rtl.html" />
+    <Content Include="assets\plugins\rater-js\lead-aging-report.html" />
+    <Content Include="assets\plugins\rater-js\lead-conversion-time-report.html" />
+    <Content Include="assets\plugins\rater-js\lead-funnel-report.html" />
+    <Content Include="assets\plugins\rater-js\lead-reports.html" />
+    <Content Include="assets\plugins\rater-js\leads-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\leads.html" />
+    <Content Include="assets\plugins\rater-js\leave-balance-summary-report.html" />
+    <Content Include="assets\plugins\rater-js\leave-requests.html" />
+    <Content Include="assets\plugins\rater-js\localization-settings.html" />
+    <Content Include="assets\plugins\rater-js\lock-screen.html" />
+    <Content Include="assets\plugins\rater-js\login-history.html" />
+    <Content Include="assets\plugins\rater-js\login.html" />
+    <Content Include="assets\plugins\rater-js\lost-deal-analysis-report.html" />
+    <Content Include="assets\plugins\rater-js\lost-reason.html" />
+    <Content Include="assets\plugins\rater-js\manage-users.html" />
+    <Content Include="assets\plugins\rater-js\membership-addons.html" />
+    <Content Include="assets\plugins\rater-js\membership-plans.html" />
+    <Content Include="assets\plugins\rater-js\membership-transactions.html" />
+    <Content Include="assets\plugins\rater-js\milestones.html" />
+    <Content Include="assets\plugins\rater-js\notes.html" />
+    <Content Include="assets\plugins\rater-js\notifications-settings.html" />
+    <Content Include="assets\plugins\rater-js\notifications.html" />
+    <Content Include="assets\plugins\rater-js\opportunities-list.html" />
+    <Content Include="assets\plugins\rater-js\packages.html" />
+    <Content Include="assets\plugins\rater-js\pages.html" />
+    <Content Include="assets\plugins\rater-js\payment-gateways.html" />
+    <Content Include="assets\plugins\rater-js\payments.html" />
+    <Content Include="assets\plugins\rater-js\pipeline-stage-report.html" />
+    <Content Include="assets\plugins\rater-js\pipeline.html" />
+    <Content Include="assets\plugins\rater-js\preference-settings.html" />
+    <Content Include="assets\plugins\rater-js\prefixes-settings.html" />
+    <Content Include="assets\plugins\rater-js\printers-settings.html" />
+    <Content Include="assets\plugins\rater-js\product-details.html" />
+    <Content Include="assets\plugins\rater-js\products.html" />
+    <Content Include="assets\plugins\rater-js\profile-settings.html" />
+    <Content Include="assets\plugins\rater-js\project-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\project-reports.html" />
+    <Content Include="assets\plugins\rater-js\projects.html" />
+    <Content Include="assets\plugins\rater-js\proposal-conversion-rate-report.html" />
+    <Content Include="assets\plugins\rater-js\proposal-report.html" />
+    <Content Include="assets\plugins\rater-js\proposals.html" />
+    <Content Include="assets\plugins\rater-js\purchase-transaction.html" />
+    <Content Include="assets\plugins\rater-js\quotations-list.html" />
+    <Content Include="assets\plugins\rater-js\register.html" />
+    <Content Include="assets\plugins\rater-js\reset-password.html" />
+    <Content Include="assets\plugins\rater-js\revenue-report.html" />
+    <Content Include="assets\plugins\rater-js\revenue-summary-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\roles-permissions.html" />
+    <Content Include="assets\plugins\rater-js\sales-dashboard.html" />
+    <Content Include="assets\plugins\rater-js\sales-order-list.html" />
+    <Content Include="assets\plugins\rater-js\sales-rep-comparison-report.html" />
+    <Content Include="assets\plugins\rater-js\sales-target.html" />
+    <Content Include="assets\plugins\rater-js\sales-targets-breakdown-settings.html" />
+    <Content Include="assets\plugins\rater-js\sales-targets-settings.html" />
+    <Content Include="assets\plugins\rater-js\security-settings.html" />
+    <Content Include="assets\plugins\rater-js\sitemap.html" />
+    <Content Include="assets\plugins\rater-js\sms-campaign.html" />
+    <Content Include="assets\plugins\rater-js\sms-gateways.html" />
+    <Content Include="assets\plugins\rater-js\social-campaign.html" />
+    <Content Include="assets\plugins\rater-js\social-feed.html" />
+    <Content Include="assets\plugins\rater-js\sources.html" />
+    <Content Include="assets\plugins\rater-js\staff-directory-grid.html" />
+    <Content Include="assets\plugins\rater-js\states.html" />
+    <Content Include="assets\plugins\rater-js\storage.html" />
+    <Content Include="assets\plugins\rater-js\subscription.html" />
+    <Content Include="assets\plugins\rater-js\system-backup.html" />
+    <Content Include="assets\plugins\rater-js\system-update.html" />
+    <Content Include="assets\plugins\rater-js\tables-basic.html" />
+    <Content Include="assets\plugins\rater-js\task-reports.html" />
+    <Content Include="assets\plugins\rater-js\tasks.html" />
+    <Content Include="assets\plugins\rater-js\tax-rates.html" />
+    <Content Include="assets\plugins\rater-js\team-performance-report.html" />
+    <Content Include="assets\plugins\rater-js\teams-list.html" />
+    <Content Include="assets\plugins\rater-js\tenant-support-tickets.html" />
+    <Content Include="assets\plugins\rater-js\tenant-usage-metrics.html" />
+    <Content Include="assets\plugins\rater-js\testimonials.html" />
+    <Content Include="assets\plugins\rater-js\tickets.html" />
+    <Content Include="assets\plugins\rater-js\timesheets.html" />
+    <Content Include="assets\plugins\rater-js\todo.html" />
+    <Content Include="assets\plugins\rater-js\two-step-verification.html" />
+    <Content Include="assets\plugins\rater-js\ui-accordion.html" />
+    <Content Include="assets\plugins\rater-js\ui-alerts.html" />
+    <Content Include="assets\plugins\rater-js\ui-avatar.html" />
+    <Content Include="assets\plugins\rater-js\ui-badges.html" />
+    <Content Include="assets\plugins\rater-js\ui-breadcrumb.html" />
+    <Content Include="assets\plugins\rater-js\ui-buttons-group.html" />
+    <Content Include="assets\plugins\rater-js\ui-buttons.html" />
+    <Content Include="assets\plugins\rater-js\ui-cards.html" />
+    <Content Include="assets\plugins\rater-js\ui-carousel.html" />
+    <Content Include="assets\plugins\rater-js\ui-clipboard.html" />
+    <Content Include="assets\plugins\rater-js\ui-collapse.html" />
+    <Content Include="assets\plugins\rater-js\ui-dragula.html" />
+    <Content Include="assets\plugins\rater-js\ui-dropdowns.html" />
+    <Content Include="assets\plugins\rater-js\ui-grid.html" />
+    <Content Include="assets\plugins\rater-js\ui-images.html" />
+    <Content Include="assets\plugins\rater-js\ui-lightbox.html" />
+    <Content Include="assets\plugins\rater-js\ui-links.html" />
+    <Content Include="assets\plugins\rater-js\ui-list-group.html" />
+    <Content Include="assets\plugins\rater-js\ui-modals.html" />
+    <Content Include="assets\plugins\rater-js\ui-nav-tabs.html" />
+    <Content Include="assets\plugins\rater-js\ui-offcanvas.html" />
+    <Content Include="assets\plugins\rater-js\ui-pagination.html" />
+    <Content Include="assets\plugins\rater-js\ui-placeholders.html" />
+    <Content Include="assets\plugins\rater-js\ui-popovers.html" />
+    <Content Include="assets\plugins\rater-js\ui-progress.html" />
+    <Content Include="assets\plugins\rater-js\ui-ratio.html" />
+    <Content Include="assets\plugins\rater-js\ui-scrollbar.html" />
+    <Content Include="assets\plugins\rater-js\ui-spinner.html" />
+    <Content Include="assets\plugins\rater-js\ui-sweetalerts.html" />
+    <Content Include="assets\plugins\rater-js\ui-toasts.html" />
+    <Content Include="assets\plugins\rater-js\ui-tooltips.html" />
+    <Content Include="assets\plugins\rater-js\ui-typography.html" />
+    <Content Include="assets\plugins\rater-js\ui-utilities.html" />
+    <Content Include="assets\plugins\rater-js\under-maintenance.html" />
+    <Content Include="assets\plugins\rater-js\user-activity-logs.html" />
+    <Content Include="assets\plugins\rater-js\user-activity-report.html" />
+    <Content Include="assets\plugins\rater-js\user-login-report.html" />
+    <Content Include="assets\plugins\rater-js\video-call.html" />
+    <Content Include="assets\plugins\rater-js\whatsapp-campaign.html" />
+    <Content Include="assets\plugins\select2\css\select2.min.css" />
+    <Content Include="assets\plugins\select2\js\select2.min.js" />
+    <Content Include="assets\plugins\simplebar\simplebar.min.css" />
+    <Content Include="assets\plugins\simplebar\simplebar.min.js" />
+    <Content Include="assets\plugins\simpleline\simple-line-icons.css" />
+    <Content Include="assets\plugins\sweetalert2\sweetalert2.min.css" />
+    <Content Include="assets\plugins\sweetalert2\sweetalert2.min.js" />
+    <Content Include="assets\plugins\tabler-icons\tabler-icons.min.css" />
+    <Content Include="assets\plugins\theia-sticky-sidebar\ResizeSensor.js" />
+    <Content Include="assets\plugins\theia-sticky-sidebar\theia-sticky-sidebar.js" />
+    <Content Include="assets\plugins\vanilla-wizard\js\wizard.min.js" />
+    <Content Include="Global.asax" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApiClass\AdminLoginModel.cs" />
+    <Compile Include="ApiClass\BoothSurveyModel.cs" />
+    <Compile Include="API\AddAssemblyApiController.cs" />
+    <Compile Include="API\AddBlockApiController.cs" />
+    <Compile Include="API\AddDistrictApiController.cs" />
+    <Compile Include="API\AddStateController.cs" />
+    <Compile Include="API\AdminLoginController.cs" />
+    <Compile Include="API\AllocatedVilageApiController.cs" />
+    <Compile Include="API\AssemblyListApiController.cs" />
+    <Compile Include="API\BlockListApiController.cs" />
+    <Compile Include="API\BoothListApiController.cs" />
+    <Compile Include="API\BoothSurveyApiController.cs" />
+    <Compile Include="API\ChangePasswordController.cs" />
+    <Compile Include="API\DistrictListApiController.cs" />
+    <Compile Include="API\JanmatSurveyController.cs" />
+    <Compile Include="API\PanchayatListApiController.cs" />
+    <Compile Include="API\SaveSurveyController.cs" />
+    <Compile Include="API\StateListController.cs" />
+    <Compile Include="API\SurveyerApiController.cs" />
+    <Compile Include="API\SurveyerListController.cs" />
+    <Compile Include="API\SurveyerWorkerDetailsController.cs" />
+    <Compile Include="API\SurveyerWorkerLoginController.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DistrictVM.cs" />
+    <Compile Include="Models\FileUploader.cs" />
+    <Compile Include="Models\JanmatReportVM.cs" />
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SurveyForm.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Admin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_AdminLogin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Assembly.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_banners.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Block.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Booth.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_BoothSurvey.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_District.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Gallery.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_JanmatSurvey.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_JoinCampaign.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_News.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_Panchayat.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_State.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tbl_Survey_ManageMent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\web.config" />
+    <Content Include="assets\plugins\icons\bootstrap\fonts\bootstrap-icons0107.woff" />
+    <Content Include="assets\plugins\icons\bootstrap\fonts\bootstrap-icons0107.woff2" />
+    <Content Include="assets\plugins\icons\feather\fonts\feather-webfont6cfa.woff" />
+    <Content Include="assets\plugins\icons\ionic\fonts\ioniconsaa26.ttf" />
+    <Content Include="assets\plugins\icons\pe7\fonts\Pe-icon-7-strokebb1d.woff" />
+    <Content Include="assets\plugins\icons\remix\remixicon0c93.eot" />
+    <Content Include="assets\plugins\icons\remix\remixicon0c93.ttf" />
+    <Content Include="assets\plugins\icons\remix\remixicon0c93.woff" />
+    <Content Include="assets\plugins\icons\remix\remixicon0c93.woff2" />
+    <Content Include="assets\plugins\icons\themify\fonts\themify9f24.woff" />
+    <Content Include="assets\plugins\icons\typicons\fonts\typicons.woff" />
+    <Content Include="assets\plugins\icons\weather\fonts\weathericons-regular-webfont.woff2" />
+    <Content Include="assets\plugins\material\fonts\Material-Design-Iconic-Fontd1f1.woff2" />
+    <Content Include="assets\plugins\material\fonts\materialdesignicons-webfontdf71.woff2" />
+    <Content Include="assets\plugins\simpleline\fonts\Simple-Line-Iconsb26c.woff2" />
+    <Content Include="assets\plugins\tabler-icons\fonts\tabler-icons63ae.ttf" />
+    <Content Include="assets\plugins\tabler-icons\fonts\tabler-icons63ae.woff2" />
+    <Content Include="assets\plugins\tabler-icons\fonts\tabler-iconsd41d.woff" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <None Include="packages.config" />
+    <Content Include="Views\Shared\HomeLayout.cshtml" />
+    <Content Include="Views\Shared\AdminLayout.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Admin\AddState.cshtml" />
+    <Content Include="Views\Admin\StateList.cshtml" />
+    <Content Include="Views\Admin\EditState.cshtml" />
+    <Content Include="Views\Admin\AddDistrict.cshtml" />
+    <Content Include="Views\Admin\DistrictList.cshtml" />
+    <Content Include="Views\Admin\EditDistrict.cshtml" />
+    <Content Include="Views\Admin\AddAssembly.cshtml" />
+    <Content Include="Views\Admin\EditAssembly.cshtml" />
+    <Content Include="Views\Admin\AddBlock.cshtml" />
+    <Content Include="Views\Admin\EditBlock.cshtml" />
+    <Content Include="Views\Admin\AddPanchayat.cshtml" />
+    <Content Include="Views\Admin\EditPanchayat.cshtml" />
+    <Content Include="Views\Admin\AddBooth.cshtml" />
+    <Content Include="Views\Admin\PanchayatList.cshtml" />
+    <Content Include="Views\Admin\BoothList.cshtml" />
+    <Content Include="Views\Admin\EditBooth.cshtml" />
+    <Content Include="Views\Admin\AddSurveyer.cshtml" />
+    <Content Include="Views\Admin\SurveyerList.cshtml" />
+    <Content Include="Views\Admin\EditSurveyer.cshtml" />
+    <Content Include="Views\Admin\ViewSurveyer.cshtml" />
+    <Content Include="Views\Admin\Login.cshtml" />
+    <Content Include="Views\Admin\EmployeeAssignedVillageList.cshtml" />
+    <Content Include="Views\Admin\EmployeeVillageSurveyList.cshtml" />
+    <Content Include="Views\Admin\TotalSurveyList.cshtml" />
+    <Content Include="Views\Admin\BoothServeyList.cshtml" />
+    <Content Include="Views\Admin\BoothSurveyDetails.cshtml" />
+    <Content Include="Views\Admin\PrintAllBoothSurveys.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="assets\js\assets\css\" />
+    <Folder Include="assets\js\assets\img\company\" />
+    <Folder Include="assets\js\assets\img\icons\" />
+    <Folder Include="assets\js\assets\img\profiles\" />
+    <Folder Include="assets\js\assets\img\users\" />
+    <Folder Include="assets\js\assets\json\" />
+    <Folder Include="assets\js\assets\js\" />
+    <Folder Include="assets\js\assets\plugins\apexchart\" />
+    <Folder Include="assets\js\assets\plugins\datatables\css\" />
+    <Folder Include="assets\js\assets\plugins\datatables\js\" />
+    <Folder Include="assets\js\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\js\assets\plugins\simplebar\" />
+    <Folder Include="assets\js\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\material\fonts\materialdesignicons\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\css\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\company\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\icons\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\profiles\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\img\users\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\json\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\json\assets\img\" />
+    <Folder Include="assets\plugins\rater-js\assets\json\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\json\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\json\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\js\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\apexchart\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\css\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\datatables\js\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\daterangepicker\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\simplebar\assets\plugins\tabler-icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\img\company\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\img\icons\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\img\profiles\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\img\users\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\json\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\apexchart\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\datatables\css\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\datatables\js\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\daterangepicker\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\simplebar\" />
+    <Folder Include="assets\plugins\rater-js\assets\plugins\tabler-icons\assets\plugins\tabler-icons\" />
+    <Folder Include="NewFolder1\" />
+    <Folder Include="Views\Home\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>57164</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44303/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

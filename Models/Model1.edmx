@@ -1,0 +1,1281 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="growup_dharmdbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="SurveyForm">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" />
+          <Property Name="FatherName" Type="nvarchar" MaxLength="100" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="AlternateNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Address" Type="nvarchar(max)" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" />
+          <Property Name="District" Type="nvarchar" MaxLength="100" />
+          <Property Name="IdentityType" Type="nvarchar" MaxLength="50" />
+          <Property Name="AadhaarNumber" Type="nvarchar" MaxLength="20" />
+          <Property Name="VoterID" Type="nvarchar" MaxLength="30" />
+          <Property Name="UserImage" Type="nvarchar(max)" />
+          <Property Name="JoiningDate" Type="datetime" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="AdharImage" Type="nvarchar(max)" />
+          <Property Name="PanImage" Type="nvarchar(max)" />
+          <Property Name="VoterIdImage" Type="nvarchar(max)" />
+          <Property Name="DrivingLicenseImage" Type="nvarchar(max)" />
+          <Property Name="AssignedVillageId" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="UniqueId" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="tbl_Admin">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AdminId" Type="nvarchar" MaxLength="20" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="30" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" />
+          <Property Name="AdminName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbl_AdminLogin">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Assembly">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AssemblyName" Type="nvarchar" MaxLength="20" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="DistrictId" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_banners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BannerImage" Type="nvarchar(max)" />
+          <Property Name="BannerType" Type="nvarchar" MaxLength="100" />
+          <Property Name="BannerSize" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="tbl_Block">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BlockName" Type="nvarchar" MaxLength="100" />
+          <Property Name="AssemblyId" Type="int" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="DistrictId" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_Booth">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BoothName" Type="nvarchar" MaxLength="100" />
+          <Property Name="PanchayatId" Type="int" />
+          <Property Name="BlockId" Type="int" />
+          <Property Name="AssemblyId" Type="int" />
+          <Property Name="DistrictId" Type="int" />
+          <Property Name="StateId" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_BoothSurvey">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BoothNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="VillageId" Type="int" />
+          <Property Name="SurveyEmployeeId" Type="int" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="Jaat" Type="int" />
+          <Property Name="Gujjar" Type="int" />
+          <Property Name="Dalit" Type="int" />
+          <Property Name="OBC" Type="int" />
+          <Property Name="Alpasankhyak" Type="int" />
+          <Property Name="Anya_Caste" Type="int" />
+          <Property Name="Pradhan1st_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Pradhan1st_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Pradhan1st_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Pradhan2nd_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Pradhan2nd_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Pradhan2nd_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Pradhan3rd_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Pradhan3rd_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Pradhan3rd_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="JP1st_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="JP1st_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="JP1st_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="JP2nd_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="JP2nd_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="JP2nd_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="JP3rd_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="JP3rd_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="JP3rd_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="JP_Varsh" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva1_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Yuva1_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva1_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Yuva1_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Yuva1_TeamCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva1_Role" Type="nvarchar" MaxLength="500" />
+          <Property Name="Yuva2_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Yuva2_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva2_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Yuva2_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Yuva2_TeamCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva2_Role" Type="nvarchar" MaxLength="500" />
+          <Property Name="Yuva3_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Yuva3_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva3_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Yuva3_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Yuva3_TeamCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="Yuva3_Role" Type="nvarchar" MaxLength="500" />
+          <Property Name="InfFamily1_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="InfFamily1_MemberCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="InfFamily1_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="InfFamily1_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="InfFamily1_PrabhavKshetra" Type="nvarchar" MaxLength="500" />
+          <Property Name="InfFamily1_Vivaran" Type="nvarchar" MaxLength="1000" />
+          <Property Name="InfFamily2_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="InfFamily2_MemberCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="InfFamily2_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="InfFamily2_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="InfFamily2_PrabhavKshetra" Type="nvarchar" MaxLength="500" />
+          <Property Name="InfFamily2_Vivaran" Type="nvarchar" MaxLength="1000" />
+          <Property Name="InfFamily3_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="InfFamily3_MemberCount" Type="nvarchar" MaxLength="10" />
+          <Property Name="InfFamily3_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="InfFamily3_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="InfFamily3_PrabhavKshetra" Type="nvarchar" MaxLength="500" />
+          <Property Name="InfFamily3_Vivaran" Type="nvarchar" MaxLength="1000" />
+          <Property Name="SocFamily1_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="SocFamily1_Yogdan" Type="nvarchar" MaxLength="1000" />
+          <Property Name="SocFamily1_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="SocFamily1_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="SocFamily1_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="SocFamily2_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="SocFamily2_Yogdan" Type="nvarchar" MaxLength="1000" />
+          <Property Name="SocFamily2_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="SocFamily2_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="SocFamily2_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="SocFamily3_Pramukh" Type="nvarchar" MaxLength="200" />
+          <Property Name="SocFamily3_Yogdan" Type="nvarchar" MaxLength="1000" />
+          <Property Name="SocFamily3_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="SocFamily3_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="SocFamily3_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="VP_Paani" Type="bit" />
+          <Property Name="VP_Sadak" Type="bit" />
+          <Property Name="VP_Bijli" Type="bit" />
+          <Property Name="VP_Swasthya" Type="bit" />
+          <Property Name="VP_Shiksha" Type="bit" />
+          <Property Name="VP_Rojgar" Type="bit" />
+          <Property Name="VP_Safai" Type="bit" />
+          <Property Name="VP_Anya" Type="nvarchar" MaxLength="500" />
+          <Property Name="AP_Paani" Type="bit" />
+          <Property Name="AP_Sadak" Type="bit" />
+          <Property Name="AP_Bijli" Type="bit" />
+          <Property Name="AP_Swasthya" Type="bit" />
+          <Property Name="AP_Shiksha" Type="bit" />
+          <Property Name="AP_Rojgar" Type="bit" />
+          <Property Name="AP_Kanoon" Type="bit" />
+          <Property Name="AP_Anya" Type="nvarchar" MaxLength="500" />
+          <Property Name="Sports1_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Sports1_KhelPrakar" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports1_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports1_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Sports1_Uplabdhi" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Sports1_SamparkNo" Type="nvarchar" MaxLength="15" />
+          <Property Name="Sports2_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Sports2_KhelPrakar" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports2_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports2_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Sports2_Uplabdhi" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Sports2_SamparkNo" Type="nvarchar" MaxLength="15" />
+          <Property Name="Sports3_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Sports3_KhelPrakar" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports3_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Sports3_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Sports3_Uplabdhi" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Sports3_SamparkNo" Type="nvarchar" MaxLength="15" />
+          <Property Name="Mahila1_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Mahila1_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Mahila1_Bhumika" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila1_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mahila1_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Mahila1_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila2_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Mahila2_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Mahila2_Bhumika" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila2_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mahila2_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Mahila2_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila3_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Mahila3_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Mahila3_Bhumika" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila3_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mahila3_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Mahila3_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila4_Name" Type="nvarchar" MaxLength="200" />
+          <Property Name="Mahila4_Umra" Type="nvarchar" MaxLength="10" />
+          <Property Name="Mahila4_Bhumika" Type="nvarchar" MaxLength="500" />
+          <Property Name="Mahila4_Jaati" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mahila4_Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="Mahila4_GaonPrabhav" Type="nvarchar" MaxLength="500" />
+          <Property Name="BoothName" Type="nvarchar" MaxLength="200" />
+          <Property Name="MirSahabName" Type="nvarchar" MaxLength="200" />
+          <Property Name="MirSahabContactNumber" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="tbl_District">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DistrictName" Type="nvarchar" MaxLength="100" />
+          <Property Name="SID" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_Gallery">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ImageOrVideo" Type="nvarchar(max)" />
+          <Property Name="Title" Type="nvarchar(max)" />
+          <Property Name="Description" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="tbl_JanmatSurvey">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="200" />
+          <Property Name="PanchayatId" Type="int" />
+          <Property Name="PanchayatName" Type="nvarchar" MaxLength="200" />
+          <Property Name="BoothId" Type="int" />
+          <Property Name="BoothName" Type="nvarchar" MaxLength="300" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="20" />
+          <Property Name="VoterId" Type="nvarchar" MaxLength="50" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="AgeGroup" Type="nvarchar" MaxLength="50" />
+          <Property Name="Profession" Type="nvarchar" MaxLength="100" />
+          <Property Name="MaritalStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="VoteDecisionBy" Type="nvarchar" MaxLength="100" />
+          <Property Name="DecisionMakerName" Type="nvarchar" MaxLength="200" />
+          <Property Name="DecisionMakerProfession" Type="nvarchar" MaxLength="200" />
+          <Property Name="DecisionMakerMobile" Type="nvarchar" MaxLength="20" />
+          <Property Name="CasteCategory" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="20" />
+          <Property Name="TotalVotesInHouse" Type="int" />
+          <Property Name="Latitude" Type="nvarchar" MaxLength="50" />
+          <Property Name="Longitude" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_JoinCampaign">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" />
+          <Property Name="FatherHusbandName" Type="nvarchar" MaxLength="200" />
+          <Property Name="MobileNumber" Type="nvarchar" MaxLength="20" />
+          <Property Name="AlternateMobile" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="200" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="20" />
+          <Property Name="DateOfBirth" Type="date" />
+          <Property Name="Photo" Type="nvarchar(max)" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" />
+          <Property Name="District" Type="nvarchar" MaxLength="100" />
+          <Property Name="Assembly" Type="nvarchar" MaxLength="100" />
+          <Property Name="Block" Type="nvarchar" MaxLength="100" />
+          <Property Name="VillageWard" Type="nvarchar" MaxLength="200" />
+          <Property Name="Pincode" Type="nvarchar" MaxLength="20" />
+          <Property Name="FullAddress" Type="nvarchar(max)" />
+          <Property Name="BoothNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="VoterIdNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="Occupation" Type="nvarchar" MaxLength="200" />
+          <Property Name="Education" Type="nvarchar" MaxLength="100" />
+          <Property Name="InterestedRole" Type="nvarchar" MaxLength="100" />
+          <Property Name="SupportBJP" Type="bit" />
+          <Property Name="ReceiveUpdates" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tbl_News">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Image" Type="nvarchar(max)" />
+          <Property Name="Title" Type="nvarchar(max)" />
+          <Property Name="Description" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="tbl_Panchayat">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PanchayatName" Type="nvarchar" MaxLength="100" />
+          <Property Name="BlockId" Type="int" />
+          <Property Name="AssemblyId" Type="int" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="DistrictId" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_State">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StateName" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Tbl_Survey_ManageMent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VoterName" Type="nvarchar" MaxLength="200" />
+          <Property Name="Village" Type="nvarchar" MaxLength="200" />
+          <Property Name="BoothNo" Type="nvarchar" MaxLength="200" />
+          <Property Name="MobileNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="Occupation" Type="nvarchar" MaxLength="200" />
+          <Property Name="VoterId" Type="nvarchar" MaxLength="200" />
+          <Property Name="Age" Type="nvarchar" MaxLength="50" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+          <Property Name="WorkBetterInAssembly" Type="nvarchar(max)" />
+          <Property Name="SatisfiedOrNot" Type="nvarchar" MaxLength="100" />
+          <Property Name="WorkDoneByMLA" Type="nvarchar(max)" />
+          <Property Name="IsMlaWinAgain" Type="nvarchar" MaxLength="100" />
+          <Property Name="StrongestCandidate" Type="nvarchar" MaxLength="100" />
+          <Property Name="EasyToMeetCandidate" Type="nvarchar" MaxLength="100" />
+          <Property Name="CandidateProfile" Type="nvarchar" MaxLength="100" />
+          <Property Name="WiningPotential" Type="nvarchar" MaxLength="100" />
+          <Property Name="Public_Vote" Type="nvarchar" MaxLength="100" />
+          <Property Name="PublicOpinion" Type="nvarchar(max)" />
+          <Property Name="Party_Situation" Type="nvarchar" MaxLength="100" />
+          <Property Name="PublicSuggestion" Type="nvarchar(max)" />
+          <Property Name="PublicImage" Type="nvarchar(max)" />
+          <Property Name="Category" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsVoting" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastElectionVotingParty" Type="nvarchar" MaxLength="100" />
+          <Property Name="CurrentElectionParty" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsPublicSatisfiedFromCurrentMLA" Type="nvarchar" MaxLength="100" />
+          <Property Name="Public_Priority" Type="nvarchar(max)" />
+          <Property Name="Problem_Solving_Candidate" Type="nvarchar" MaxLength="100" />
+          <Property Name="WhoStandWithPublicInBadSituation" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsCurrentMLA_Active" Type="nvarchar" MaxLength="100" />
+          <Property Name="MeetingPeopleWith" Type="nvarchar" MaxLength="100" />
+          <Property Name="SatisfiedWithPresentGovernmmentOrNot" Type="nvarchar" MaxLength="100" />
+          <Property Name="WinningParty" Type="nvarchar" MaxLength="100" />
+          <Property Name="TotalVoterInHouse" Type="nvarchar" MaxLength="100" />
+          <Property Name="VoteDeciderInHouse" Type="nvarchar" MaxLength="100" />
+          <Property Name="VoteDeciderName" Type="nvarchar" MaxLength="100" />
+          <Property Name="VoteDeciderContact" Type="nvarchar" MaxLength="100" />
+          <Property Name="VoteDeciderOccupation" Type="nvarchar" MaxLength="100" />
+          <Property Name="VillageId" Type="int" />
+          <Property Name="SurveyEmployeeId" Type="int" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="Publoic_Problem" Type="nvarchar(max)" />
+          <Property Name="WhichTypeCandidatePeoplePrefer" Type="nvarchar" MaxLength="200" />
+          <Property Name="IfTodayElectionHappenWhoseYouVote" Type="nvarchar" MaxLength="100" />
+          <Property Name="YourAreaSituation" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsNdaAllianceStrong" Type="nvarchar" MaxLength="100" />
+          <Property Name="BirthDay" Type="datetime" />
+          <Property Name="MarriedOrUnMarried" Type="nvarchar" MaxLength="100" />
+          <Property Name="Anniversary" Type="datetime" />
+          <Property Name="SatisfiedWithCentralGovernMent" Type="nvarchar" MaxLength="200" />
+          <Property Name="WhyYouWantToVoteCurrentMLA" Type="nvarchar" MaxLength="200" />
+          <Property Name="WhyYouDontWantToVoteCurrentMLA" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityContainer Name="growup_dharmdbModelStoreContainer">
+          <EntitySet Name="SurveyForm" EntityType="Self.SurveyForm" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Admin" EntityType="Self.tbl_Admin" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_AdminLogin" EntityType="Self.tbl_AdminLogin" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Assembly" EntityType="Self.tbl_Assembly" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_banners" EntityType="Self.tbl_banners" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Block" EntityType="Self.tbl_Block" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Booth" EntityType="Self.tbl_Booth" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_BoothSurvey" EntityType="Self.tbl_BoothSurvey" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_District" EntityType="Self.tbl_District" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Gallery" EntityType="Self.tbl_Gallery" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_JanmatSurvey" EntityType="Self.tbl_JanmatSurvey" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_JoinCampaign" EntityType="Self.tbl_JoinCampaign" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_News" EntityType="Self.tbl_News" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_Panchayat" EntityType="Self.tbl_Panchayat" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="tbl_State" EntityType="Self.tbl_State" Schema="growup_dharmdb" store:Type="Tables" />
+          <EntitySet Name="Tbl_Survey_ManageMent" EntityType="Self.Tbl_Survey_ManageMent" Schema="growup_dharmdb" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="growup_dharmdbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="SurveyForm">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FatherName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="AlternateNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="District" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IdentityType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AadhaarNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="VoterID" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="UserImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="JoiningDate" Type="DateTime" Precision="3" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="AdharImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PanImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="VoterIdImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DrivingLicenseImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AssignedVillageId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="UniqueId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Admin">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdminId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AdminName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Assembly">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AssemblyName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="DistrictId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_banners">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BannerImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BannerType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BannerSize" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Block">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BlockName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AssemblyId" Type="Int32" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="DistrictId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_Booth">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BoothName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PanchayatId" Type="Int32" />
+          <Property Name="BlockId" Type="Int32" />
+          <Property Name="AssemblyId" Type="Int32" />
+          <Property Name="DistrictId" Type="Int32" />
+          <Property Name="StateId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_District">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DistrictName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_Gallery">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ImageOrVideo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_JoinCampaign">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FatherHusbandName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AlternateMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DateOfBirth" Type="DateTime" Precision="0" />
+          <Property Name="Photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="District" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Assembly" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Block" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VillageWard" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Pincode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FullAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BoothNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VoterIdNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Occupation" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Education" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="InterestedRole" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SupportBJP" Type="Boolean" />
+          <Property Name="ReceiveUpdates" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="tbl_News">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Image" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Panchayat">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PanchayatName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BlockId" Type="Int32" />
+          <Property Name="AssemblyId" Type="Int32" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="DistrictId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="tbl_State">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StateName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Tbl_Survey_ManageMent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VoterName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Village" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BoothNo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Occupation" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="VoterId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Age" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WorkBetterInAssembly" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SatisfiedOrNot" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WorkDoneByMLA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsMlaWinAgain" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="StrongestCandidate" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EasyToMeetCandidate" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CandidateProfile" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WiningPotential" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Public_Vote" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PublicOpinion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Party_Situation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PublicSuggestion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PublicImage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsVoting" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastElectionVotingParty" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CurrentElectionParty" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsPublicSatisfiedFromCurrentMLA" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Public_Priority" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Problem_Solving_Candidate" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WhoStandWithPublicInBadSituation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsCurrentMLA_Active" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MeetingPeopleWith" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SatisfiedWithPresentGovernmmentOrNot" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WinningParty" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TotalVoterInHouse" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VoteDeciderInHouse" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VoteDeciderName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VoteDeciderContact" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VoteDeciderOccupation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="VillageId" Type="Int32" />
+          <Property Name="SurveyEmployeeId" Type="Int32" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="Publoic_Problem" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="WhichTypeCandidatePeoplePrefer" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="IfTodayElectionHappenWhoseYouVote" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="YourAreaSituation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsNdaAllianceStrong" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDay" Type="DateTime" Precision="3" />
+          <Property Name="MarriedOrUnMarried" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Anniversary" Type="DateTime" Precision="3" />
+          <Property Name="SatisfiedWithCentralGovernMent" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WhyYouWantToVoteCurrentMLA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WhyYouDontWantToVoteCurrentMLA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityContainer Name="growup_dharmdbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="SurveyForms" EntityType="Self.SurveyForm" />
+          <EntitySet Name="tbl_Admin" EntityType="Self.tbl_Admin" />
+          <EntitySet Name="tbl_Assembly" EntityType="Self.tbl_Assembly" />
+          <EntitySet Name="tbl_banners" EntityType="Self.tbl_banners" />
+          <EntitySet Name="tbl_Block" EntityType="Self.tbl_Block" />
+          <EntitySet Name="tbl_Booth" EntityType="Self.tbl_Booth" />
+          <EntitySet Name="tbl_District" EntityType="Self.tbl_District" />
+          <EntitySet Name="tbl_Gallery" EntityType="Self.tbl_Gallery" />
+          <EntitySet Name="tbl_JoinCampaign" EntityType="Self.tbl_JoinCampaign" />
+          <EntitySet Name="tbl_News" EntityType="Self.tbl_News" />
+          <EntitySet Name="tbl_Panchayat" EntityType="Self.tbl_Panchayat" />
+          <EntitySet Name="tbl_State" EntityType="Self.tbl_State" />
+          <EntitySet Name="Tbl_Survey_ManageMent" EntityType="Self.Tbl_Survey_ManageMent" />
+          <EntitySet Name="tbl_AdminLogin" EntityType="growup_dharmdbModel.tbl_AdminLogin" />
+          <EntitySet Name="tbl_BoothSurvey" EntityType="growup_dharmdbModel.tbl_BoothSurvey" />
+          <EntitySet Name="tbl_JanmatSurvey" EntityType="growup_dharmdbModel.tbl_JanmatSurvey" />
+        </EntityContainer>
+        <EntityType Name="tbl_AdminLogin">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_BoothSurvey">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BoothNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VillageId" Type="Int32" />
+          <Property Name="SurveyEmployeeId" Type="Int32" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="Jaat" Type="Int32" />
+          <Property Name="Gujjar" Type="Int32" />
+          <Property Name="Dalit" Type="Int32" />
+          <Property Name="OBC" Type="Int32" />
+          <Property Name="Alpasankhyak" Type="Int32" />
+          <Property Name="Anya_Caste" Type="Int32" />
+          <Property Name="Pradhan1st_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan1st_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan1st_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan2nd_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan2nd_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan2nd_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan3rd_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan3rd_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Pradhan3rd_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="JP1st_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="JP1st_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="JP1st_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="JP2nd_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="JP2nd_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="JP2nd_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="JP3rd_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="JP3rd_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="JP3rd_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="JP_Varsh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_TeamCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva1_Role" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_TeamCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva2_Role" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_TeamCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Yuva3_Role" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_MemberCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_PrabhavKshetra" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily1_Vivaran" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_MemberCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_PrabhavKshetra" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily2_Vivaran" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_MemberCount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_PrabhavKshetra" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="InfFamily3_Vivaran" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily1_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily1_Yogdan" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily1_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily1_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily1_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily2_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily2_Yogdan" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily2_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily2_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily2_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily3_Pramukh" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily3_Yogdan" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily3_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily3_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="SocFamily3_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="VP_Paani" Type="Boolean" />
+          <Property Name="VP_Sadak" Type="Boolean" />
+          <Property Name="VP_Bijli" Type="Boolean" />
+          <Property Name="VP_Swasthya" Type="Boolean" />
+          <Property Name="VP_Shiksha" Type="Boolean" />
+          <Property Name="VP_Rojgar" Type="Boolean" />
+          <Property Name="VP_Safai" Type="Boolean" />
+          <Property Name="VP_Anya" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="AP_Paani" Type="Boolean" />
+          <Property Name="AP_Sadak" Type="Boolean" />
+          <Property Name="AP_Bijli" Type="Boolean" />
+          <Property Name="AP_Swasthya" Type="Boolean" />
+          <Property Name="AP_Shiksha" Type="Boolean" />
+          <Property Name="AP_Rojgar" Type="Boolean" />
+          <Property Name="AP_Kanoon" Type="Boolean" />
+          <Property Name="AP_Anya" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_KhelPrakar" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_Uplabdhi" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Sports1_SamparkNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_KhelPrakar" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_Uplabdhi" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Sports2_SamparkNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_KhelPrakar" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_Uplabdhi" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Sports3_SamparkNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_Bhumika" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila1_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_Bhumika" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila2_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_Bhumika" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila3_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_Umra" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_Bhumika" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_Jaati" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Mahila4_GaonPrabhav" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BoothName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MirSahabName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MirSahabContactNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_JanmatSurvey">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="UserName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PanchayatId" Type="Int32" />
+          <Property Name="PanchayatName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BoothId" Type="Int32" />
+          <Property Name="BoothName" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="VoterId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="AgeGroup" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Profession" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MaritalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VoteDecisionBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DecisionMakerName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DecisionMakerProfession" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DecisionMakerMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CasteCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TotalVotesInHouse" Type="Int32" />
+          <Property Name="Latitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Longitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="growup_dharmdbModelStoreContainer" CdmEntityContainer="growup_dharmdbEntities">
+          <EntitySetMapping Name="SurveyForms">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.SurveyForm">
+              <MappingFragment StoreEntitySet="SurveyForm">
+                <ScalarProperty Name="UniqueId" ColumnName="UniqueId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="AlternateNumber" ColumnName="AlternateNumber" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="IdentityType" ColumnName="IdentityType" />
+                <ScalarProperty Name="AadhaarNumber" ColumnName="AadhaarNumber" />
+                <ScalarProperty Name="VoterID" ColumnName="VoterID" />
+                <ScalarProperty Name="UserImage" ColumnName="UserImage" />
+                <ScalarProperty Name="JoiningDate" ColumnName="JoiningDate" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="AdharImage" ColumnName="AdharImage" />
+                <ScalarProperty Name="PanImage" ColumnName="PanImage" />
+                <ScalarProperty Name="VoterIdImage" ColumnName="VoterIdImage" />
+                <ScalarProperty Name="DrivingLicenseImage" ColumnName="DrivingLicenseImage" />
+                <ScalarProperty Name="AssignedVillageId" ColumnName="AssignedVillageId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Admin">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Admin">
+              <MappingFragment StoreEntitySet="tbl_Admin">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="AdminId" ColumnName="AdminId" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="AdminName" ColumnName="AdminName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Assembly">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Assembly">
+              <MappingFragment StoreEntitySet="tbl_Assembly">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="AssemblyName" ColumnName="AssemblyName" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_banners">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_banners">
+              <MappingFragment StoreEntitySet="tbl_banners">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BannerImage" ColumnName="BannerImage" />
+                <ScalarProperty Name="BannerType" ColumnName="BannerType" />
+                <ScalarProperty Name="BannerSize" ColumnName="BannerSize" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Block">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Block">
+              <MappingFragment StoreEntitySet="tbl_Block">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BlockName" ColumnName="BlockName" />
+                <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Booth">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Booth">
+              <MappingFragment StoreEntitySet="tbl_Booth">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+                <ScalarProperty Name="PanchayatId" ColumnName="PanchayatId" />
+                <ScalarProperty Name="BlockId" ColumnName="BlockId" />
+                <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_District">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_District">
+              <MappingFragment StoreEntitySet="tbl_District">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DistrictName" ColumnName="DistrictName" />
+                <ScalarProperty Name="SID" ColumnName="SID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Gallery">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Gallery">
+              <MappingFragment StoreEntitySet="tbl_Gallery">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="ImageOrVideo" ColumnName="ImageOrVideo" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_JoinCampaign">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_JoinCampaign">
+              <MappingFragment StoreEntitySet="tbl_JoinCampaign">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="FatherHusbandName" ColumnName="FatherHusbandName" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="AlternateMobile" ColumnName="AlternateMobile" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="District" ColumnName="District" />
+                <ScalarProperty Name="Assembly" ColumnName="Assembly" />
+                <ScalarProperty Name="Block" ColumnName="Block" />
+                <ScalarProperty Name="VillageWard" ColumnName="VillageWard" />
+                <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+                <ScalarProperty Name="FullAddress" ColumnName="FullAddress" />
+                <ScalarProperty Name="BoothNumber" ColumnName="BoothNumber" />
+                <ScalarProperty Name="VoterIdNumber" ColumnName="VoterIdNumber" />
+                <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+                <ScalarProperty Name="Education" ColumnName="Education" />
+                <ScalarProperty Name="InterestedRole" ColumnName="InterestedRole" />
+                <ScalarProperty Name="SupportBJP" ColumnName="SupportBJP" />
+                <ScalarProperty Name="ReceiveUpdates" ColumnName="ReceiveUpdates" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_News">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_News">
+              <MappingFragment StoreEntitySet="tbl_News">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Panchayat">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_Panchayat">
+              <MappingFragment StoreEntitySet="tbl_Panchayat">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="PanchayatName" ColumnName="PanchayatName" />
+                <ScalarProperty Name="BlockId" ColumnName="BlockId" />
+                <ScalarProperty Name="AssemblyId" ColumnName="AssemblyId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_State">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_State">
+              <MappingFragment StoreEntitySet="tbl_State">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tbl_Survey_ManageMent">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.Tbl_Survey_ManageMent">
+              <MappingFragment StoreEntitySet="Tbl_Survey_ManageMent">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="VoterName" ColumnName="VoterName" />
+                <ScalarProperty Name="Village" ColumnName="Village" />
+                <ScalarProperty Name="BoothNo" ColumnName="BoothNo" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Occupation" ColumnName="Occupation" />
+                <ScalarProperty Name="VoterId" ColumnName="VoterId" />
+                <ScalarProperty Name="Age" ColumnName="Age" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="WorkBetterInAssembly" ColumnName="WorkBetterInAssembly" />
+                <ScalarProperty Name="SatisfiedOrNot" ColumnName="SatisfiedOrNot" />
+                <ScalarProperty Name="WorkDoneByMLA" ColumnName="WorkDoneByMLA" />
+                <ScalarProperty Name="IsMlaWinAgain" ColumnName="IsMlaWinAgain" />
+                <ScalarProperty Name="StrongestCandidate" ColumnName="StrongestCandidate" />
+                <ScalarProperty Name="EasyToMeetCandidate" ColumnName="EasyToMeetCandidate" />
+                <ScalarProperty Name="CandidateProfile" ColumnName="CandidateProfile" />
+                <ScalarProperty Name="WiningPotential" ColumnName="WiningPotential" />
+                <ScalarProperty Name="Public_Vote" ColumnName="Public_Vote" />
+                <ScalarProperty Name="PublicOpinion" ColumnName="PublicOpinion" />
+                <ScalarProperty Name="Party_Situation" ColumnName="Party_Situation" />
+                <ScalarProperty Name="PublicSuggestion" ColumnName="PublicSuggestion" />
+                <ScalarProperty Name="PublicImage" ColumnName="PublicImage" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="IsVoting" ColumnName="IsVoting" />
+                <ScalarProperty Name="LastElectionVotingParty" ColumnName="LastElectionVotingParty" />
+                <ScalarProperty Name="CurrentElectionParty" ColumnName="CurrentElectionParty" />
+                <ScalarProperty Name="IsPublicSatisfiedFromCurrentMLA" ColumnName="IsPublicSatisfiedFromCurrentMLA" />
+                <ScalarProperty Name="Public_Priority" ColumnName="Public_Priority" />
+                <ScalarProperty Name="Problem_Solving_Candidate" ColumnName="Problem_Solving_Candidate" />
+                <ScalarProperty Name="WhoStandWithPublicInBadSituation" ColumnName="WhoStandWithPublicInBadSituation" />
+                <ScalarProperty Name="IsCurrentMLA_Active" ColumnName="IsCurrentMLA_Active" />
+                <ScalarProperty Name="MeetingPeopleWith" ColumnName="MeetingPeopleWith" />
+                <ScalarProperty Name="SatisfiedWithPresentGovernmmentOrNot" ColumnName="SatisfiedWithPresentGovernmmentOrNot" />
+                <ScalarProperty Name="WinningParty" ColumnName="WinningParty" />
+                <ScalarProperty Name="TotalVoterInHouse" ColumnName="TotalVoterInHouse" />
+                <ScalarProperty Name="VoteDeciderInHouse" ColumnName="VoteDeciderInHouse" />
+                <ScalarProperty Name="VoteDeciderName" ColumnName="VoteDeciderName" />
+                <ScalarProperty Name="VoteDeciderContact" ColumnName="VoteDeciderContact" />
+                <ScalarProperty Name="VoteDeciderOccupation" ColumnName="VoteDeciderOccupation" />
+                <ScalarProperty Name="VillageId" ColumnName="VillageId" />
+                <ScalarProperty Name="SurveyEmployeeId" ColumnName="SurveyEmployeeId" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Publoic_Problem" ColumnName="Publoic_Problem" />
+                <ScalarProperty Name="WhichTypeCandidatePeoplePrefer" ColumnName="WhichTypeCandidatePeoplePrefer" />
+                <ScalarProperty Name="IfTodayElectionHappenWhoseYouVote" ColumnName="IfTodayElectionHappenWhoseYouVote" />
+                <ScalarProperty Name="YourAreaSituation" ColumnName="YourAreaSituation" />
+                <ScalarProperty Name="IsNdaAllianceStrong" ColumnName="IsNdaAllianceStrong" />
+                <ScalarProperty Name="BirthDay" ColumnName="BirthDay" />
+                <ScalarProperty Name="MarriedOrUnMarried" ColumnName="MarriedOrUnMarried" />
+                <ScalarProperty Name="Anniversary" ColumnName="Anniversary" />
+                <ScalarProperty Name="SatisfiedWithCentralGovernMent" ColumnName="SatisfiedWithCentralGovernMent" />
+                <ScalarProperty Name="WhyYouWantToVoteCurrentMLA" ColumnName="WhyYouWantToVoteCurrentMLA" />
+                <ScalarProperty Name="WhyYouDontWantToVoteCurrentMLA" ColumnName="WhyYouDontWantToVoteCurrentMLA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_AdminLogin">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_AdminLogin">
+              <MappingFragment StoreEntitySet="tbl_AdminLogin">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_BoothSurvey">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_BoothSurvey">
+              <MappingFragment StoreEntitySet="tbl_BoothSurvey">
+                <ScalarProperty Name="MirSahabContactNumber" ColumnName="MirSahabContactNumber" />
+                <ScalarProperty Name="MirSahabName" ColumnName="MirSahabName" />
+                <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+                <ScalarProperty Name="Mahila4_GaonPrabhav" ColumnName="Mahila4_GaonPrabhav" />
+                <ScalarProperty Name="Mahila4_Mobile" ColumnName="Mahila4_Mobile" />
+                <ScalarProperty Name="Mahila4_Jaati" ColumnName="Mahila4_Jaati" />
+                <ScalarProperty Name="Mahila4_Bhumika" ColumnName="Mahila4_Bhumika" />
+                <ScalarProperty Name="Mahila4_Umra" ColumnName="Mahila4_Umra" />
+                <ScalarProperty Name="Mahila4_Name" ColumnName="Mahila4_Name" />
+                <ScalarProperty Name="Mahila3_GaonPrabhav" ColumnName="Mahila3_GaonPrabhav" />
+                <ScalarProperty Name="Mahila3_Mobile" ColumnName="Mahila3_Mobile" />
+                <ScalarProperty Name="Mahila3_Jaati" ColumnName="Mahila3_Jaati" />
+                <ScalarProperty Name="Mahila3_Bhumika" ColumnName="Mahila3_Bhumika" />
+                <ScalarProperty Name="Mahila3_Umra" ColumnName="Mahila3_Umra" />
+                <ScalarProperty Name="Mahila3_Name" ColumnName="Mahila3_Name" />
+                <ScalarProperty Name="Mahila2_GaonPrabhav" ColumnName="Mahila2_GaonPrabhav" />
+                <ScalarProperty Name="Mahila2_Mobile" ColumnName="Mahila2_Mobile" />
+                <ScalarProperty Name="Mahila2_Jaati" ColumnName="Mahila2_Jaati" />
+                <ScalarProperty Name="Mahila2_Bhumika" ColumnName="Mahila2_Bhumika" />
+                <ScalarProperty Name="Mahila2_Umra" ColumnName="Mahila2_Umra" />
+                <ScalarProperty Name="Mahila2_Name" ColumnName="Mahila2_Name" />
+                <ScalarProperty Name="Mahila1_GaonPrabhav" ColumnName="Mahila1_GaonPrabhav" />
+                <ScalarProperty Name="Mahila1_Mobile" ColumnName="Mahila1_Mobile" />
+                <ScalarProperty Name="Mahila1_Jaati" ColumnName="Mahila1_Jaati" />
+                <ScalarProperty Name="Mahila1_Bhumika" ColumnName="Mahila1_Bhumika" />
+                <ScalarProperty Name="Mahila1_Umra" ColumnName="Mahila1_Umra" />
+                <ScalarProperty Name="Mahila1_Name" ColumnName="Mahila1_Name" />
+                <ScalarProperty Name="Sports3_SamparkNo" ColumnName="Sports3_SamparkNo" />
+                <ScalarProperty Name="Sports3_Uplabdhi" ColumnName="Sports3_Uplabdhi" />
+                <ScalarProperty Name="Sports3_Mobile" ColumnName="Sports3_Mobile" />
+                <ScalarProperty Name="Sports3_Jaati" ColumnName="Sports3_Jaati" />
+                <ScalarProperty Name="Sports3_KhelPrakar" ColumnName="Sports3_KhelPrakar" />
+                <ScalarProperty Name="Sports3_Name" ColumnName="Sports3_Name" />
+                <ScalarProperty Name="Sports2_SamparkNo" ColumnName="Sports2_SamparkNo" />
+                <ScalarProperty Name="Sports2_Uplabdhi" ColumnName="Sports2_Uplabdhi" />
+                <ScalarProperty Name="Sports2_Mobile" ColumnName="Sports2_Mobile" />
+                <ScalarProperty Name="Sports2_Jaati" ColumnName="Sports2_Jaati" />
+                <ScalarProperty Name="Sports2_KhelPrakar" ColumnName="Sports2_KhelPrakar" />
+                <ScalarProperty Name="Sports2_Name" ColumnName="Sports2_Name" />
+                <ScalarProperty Name="Sports1_SamparkNo" ColumnName="Sports1_SamparkNo" />
+                <ScalarProperty Name="Sports1_Uplabdhi" ColumnName="Sports1_Uplabdhi" />
+                <ScalarProperty Name="Sports1_Mobile" ColumnName="Sports1_Mobile" />
+                <ScalarProperty Name="Sports1_Jaati" ColumnName="Sports1_Jaati" />
+                <ScalarProperty Name="Sports1_KhelPrakar" ColumnName="Sports1_KhelPrakar" />
+                <ScalarProperty Name="Sports1_Name" ColumnName="Sports1_Name" />
+                <ScalarProperty Name="AP_Anya" ColumnName="AP_Anya" />
+                <ScalarProperty Name="AP_Kanoon" ColumnName="AP_Kanoon" />
+                <ScalarProperty Name="AP_Rojgar" ColumnName="AP_Rojgar" />
+                <ScalarProperty Name="AP_Shiksha" ColumnName="AP_Shiksha" />
+                <ScalarProperty Name="AP_Swasthya" ColumnName="AP_Swasthya" />
+                <ScalarProperty Name="AP_Bijli" ColumnName="AP_Bijli" />
+                <ScalarProperty Name="AP_Sadak" ColumnName="AP_Sadak" />
+                <ScalarProperty Name="AP_Paani" ColumnName="AP_Paani" />
+                <ScalarProperty Name="VP_Anya" ColumnName="VP_Anya" />
+                <ScalarProperty Name="VP_Safai" ColumnName="VP_Safai" />
+                <ScalarProperty Name="VP_Rojgar" ColumnName="VP_Rojgar" />
+                <ScalarProperty Name="VP_Shiksha" ColumnName="VP_Shiksha" />
+                <ScalarProperty Name="VP_Swasthya" ColumnName="VP_Swasthya" />
+                <ScalarProperty Name="VP_Bijli" ColumnName="VP_Bijli" />
+                <ScalarProperty Name="VP_Sadak" ColumnName="VP_Sadak" />
+                <ScalarProperty Name="VP_Paani" ColumnName="VP_Paani" />
+                <ScalarProperty Name="SocFamily3_GaonPrabhav" ColumnName="SocFamily3_GaonPrabhav" />
+                <ScalarProperty Name="SocFamily3_Mobile" ColumnName="SocFamily3_Mobile" />
+                <ScalarProperty Name="SocFamily3_Jaati" ColumnName="SocFamily3_Jaati" />
+                <ScalarProperty Name="SocFamily3_Yogdan" ColumnName="SocFamily3_Yogdan" />
+                <ScalarProperty Name="SocFamily3_Pramukh" ColumnName="SocFamily3_Pramukh" />
+                <ScalarProperty Name="SocFamily2_GaonPrabhav" ColumnName="SocFamily2_GaonPrabhav" />
+                <ScalarProperty Name="SocFamily2_Mobile" ColumnName="SocFamily2_Mobile" />
+                <ScalarProperty Name="SocFamily2_Jaati" ColumnName="SocFamily2_Jaati" />
+                <ScalarProperty Name="SocFamily2_Yogdan" ColumnName="SocFamily2_Yogdan" />
+                <ScalarProperty Name="SocFamily2_Pramukh" ColumnName="SocFamily2_Pramukh" />
+                <ScalarProperty Name="SocFamily1_GaonPrabhav" ColumnName="SocFamily1_GaonPrabhav" />
+                <ScalarProperty Name="SocFamily1_Mobile" ColumnName="SocFamily1_Mobile" />
+                <ScalarProperty Name="SocFamily1_Jaati" ColumnName="SocFamily1_Jaati" />
+                <ScalarProperty Name="SocFamily1_Yogdan" ColumnName="SocFamily1_Yogdan" />
+                <ScalarProperty Name="SocFamily1_Pramukh" ColumnName="SocFamily1_Pramukh" />
+                <ScalarProperty Name="InfFamily3_Vivaran" ColumnName="InfFamily3_Vivaran" />
+                <ScalarProperty Name="InfFamily3_PrabhavKshetra" ColumnName="InfFamily3_PrabhavKshetra" />
+                <ScalarProperty Name="InfFamily3_Mobile" ColumnName="InfFamily3_Mobile" />
+                <ScalarProperty Name="InfFamily3_Jaati" ColumnName="InfFamily3_Jaati" />
+                <ScalarProperty Name="InfFamily3_MemberCount" ColumnName="InfFamily3_MemberCount" />
+                <ScalarProperty Name="InfFamily3_Pramukh" ColumnName="InfFamily3_Pramukh" />
+                <ScalarProperty Name="InfFamily2_Vivaran" ColumnName="InfFamily2_Vivaran" />
+                <ScalarProperty Name="InfFamily2_PrabhavKshetra" ColumnName="InfFamily2_PrabhavKshetra" />
+                <ScalarProperty Name="InfFamily2_Mobile" ColumnName="InfFamily2_Mobile" />
+                <ScalarProperty Name="InfFamily2_Jaati" ColumnName="InfFamily2_Jaati" />
+                <ScalarProperty Name="InfFamily2_MemberCount" ColumnName="InfFamily2_MemberCount" />
+                <ScalarProperty Name="InfFamily2_Pramukh" ColumnName="InfFamily2_Pramukh" />
+                <ScalarProperty Name="InfFamily1_Vivaran" ColumnName="InfFamily1_Vivaran" />
+                <ScalarProperty Name="InfFamily1_PrabhavKshetra" ColumnName="InfFamily1_PrabhavKshetra" />
+                <ScalarProperty Name="InfFamily1_Mobile" ColumnName="InfFamily1_Mobile" />
+                <ScalarProperty Name="InfFamily1_Jaati" ColumnName="InfFamily1_Jaati" />
+                <ScalarProperty Name="InfFamily1_MemberCount" ColumnName="InfFamily1_MemberCount" />
+                <ScalarProperty Name="InfFamily1_Pramukh" ColumnName="InfFamily1_Pramukh" />
+                <ScalarProperty Name="Yuva3_Role" ColumnName="Yuva3_Role" />
+                <ScalarProperty Name="Yuva3_TeamCount" ColumnName="Yuva3_TeamCount" />
+                <ScalarProperty Name="Yuva3_Jaati" ColumnName="Yuva3_Jaati" />
+                <ScalarProperty Name="Yuva3_Mobile" ColumnName="Yuva3_Mobile" />
+                <ScalarProperty Name="Yuva3_Umra" ColumnName="Yuva3_Umra" />
+                <ScalarProperty Name="Yuva3_Name" ColumnName="Yuva3_Name" />
+                <ScalarProperty Name="Yuva2_Role" ColumnName="Yuva2_Role" />
+                <ScalarProperty Name="Yuva2_TeamCount" ColumnName="Yuva2_TeamCount" />
+                <ScalarProperty Name="Yuva2_Jaati" ColumnName="Yuva2_Jaati" />
+                <ScalarProperty Name="Yuva2_Mobile" ColumnName="Yuva2_Mobile" />
+                <ScalarProperty Name="Yuva2_Umra" ColumnName="Yuva2_Umra" />
+                <ScalarProperty Name="Yuva2_Name" ColumnName="Yuva2_Name" />
+                <ScalarProperty Name="Yuva1_Role" ColumnName="Yuva1_Role" />
+                <ScalarProperty Name="Yuva1_TeamCount" ColumnName="Yuva1_TeamCount" />
+                <ScalarProperty Name="Yuva1_Jaati" ColumnName="Yuva1_Jaati" />
+                <ScalarProperty Name="Yuva1_Mobile" ColumnName="Yuva1_Mobile" />
+                <ScalarProperty Name="Yuva1_Umra" ColumnName="Yuva1_Umra" />
+                <ScalarProperty Name="Yuva1_Name" ColumnName="Yuva1_Name" />
+                <ScalarProperty Name="JP_Varsh" ColumnName="JP_Varsh" />
+                <ScalarProperty Name="JP3rd_Mobile" ColumnName="JP3rd_Mobile" />
+                <ScalarProperty Name="JP3rd_Jaati" ColumnName="JP3rd_Jaati" />
+                <ScalarProperty Name="JP3rd_Name" ColumnName="JP3rd_Name" />
+                <ScalarProperty Name="JP2nd_Mobile" ColumnName="JP2nd_Mobile" />
+                <ScalarProperty Name="JP2nd_Jaati" ColumnName="JP2nd_Jaati" />
+                <ScalarProperty Name="JP2nd_Name" ColumnName="JP2nd_Name" />
+                <ScalarProperty Name="JP1st_Mobile" ColumnName="JP1st_Mobile" />
+                <ScalarProperty Name="JP1st_Jaati" ColumnName="JP1st_Jaati" />
+                <ScalarProperty Name="JP1st_Name" ColumnName="JP1st_Name" />
+                <ScalarProperty Name="Pradhan3rd_Mobile" ColumnName="Pradhan3rd_Mobile" />
+                <ScalarProperty Name="Pradhan3rd_Jaati" ColumnName="Pradhan3rd_Jaati" />
+                <ScalarProperty Name="Pradhan3rd_Name" ColumnName="Pradhan3rd_Name" />
+                <ScalarProperty Name="Pradhan2nd_Mobile" ColumnName="Pradhan2nd_Mobile" />
+                <ScalarProperty Name="Pradhan2nd_Jaati" ColumnName="Pradhan2nd_Jaati" />
+                <ScalarProperty Name="Pradhan2nd_Name" ColumnName="Pradhan2nd_Name" />
+                <ScalarProperty Name="Pradhan1st_Mobile" ColumnName="Pradhan1st_Mobile" />
+                <ScalarProperty Name="Pradhan1st_Jaati" ColumnName="Pradhan1st_Jaati" />
+                <ScalarProperty Name="Pradhan1st_Name" ColumnName="Pradhan1st_Name" />
+                <ScalarProperty Name="Anya_Caste" ColumnName="Anya_Caste" />
+                <ScalarProperty Name="Alpasankhyak" ColumnName="Alpasankhyak" />
+                <ScalarProperty Name="OBC" ColumnName="OBC" />
+                <ScalarProperty Name="Dalit" ColumnName="Dalit" />
+                <ScalarProperty Name="Gujjar" ColumnName="Gujjar" />
+                <ScalarProperty Name="Jaat" ColumnName="Jaat" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="SurveyEmployeeId" ColumnName="SurveyEmployeeId" />
+                <ScalarProperty Name="VillageId" ColumnName="VillageId" />
+                <ScalarProperty Name="BoothNo" ColumnName="BoothNo" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_JanmatSurvey">
+            <EntityTypeMapping TypeName="growup_dharmdbModel.tbl_JanmatSurvey">
+              <MappingFragment StoreEntitySet="tbl_JanmatSurvey">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="TotalVotesInHouse" ColumnName="TotalVotesInHouse" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="CasteCategory" ColumnName="CasteCategory" />
+                <ScalarProperty Name="DecisionMakerMobile" ColumnName="DecisionMakerMobile" />
+                <ScalarProperty Name="DecisionMakerProfession" ColumnName="DecisionMakerProfession" />
+                <ScalarProperty Name="DecisionMakerName" ColumnName="DecisionMakerName" />
+                <ScalarProperty Name="VoteDecisionBy" ColumnName="VoteDecisionBy" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+                <ScalarProperty Name="Profession" ColumnName="Profession" />
+                <ScalarProperty Name="AgeGroup" ColumnName="AgeGroup" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="VoterId" ColumnName="VoterId" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="BoothName" ColumnName="BoothName" />
+                <ScalarProperty Name="BoothId" ColumnName="BoothId" />
+                <ScalarProperty Name="PanchayatName" ColumnName="PanchayatName" />
+                <ScalarProperty Name="PanchayatId" ColumnName="PanchayatId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

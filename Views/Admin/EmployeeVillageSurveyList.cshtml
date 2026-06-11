@@ -1,0 +1,385 @@
+﻿@model IEnumerable<votersurvey.Models.EmployeeSurveyListVM>
+
+@{
+    ViewBag.Title = "EmployeeVillageSurveyList";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    .page-wrapper,
+    .content,
+    .card,
+    .card-body,
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    .dropdown-menu {
+        z-index: 999999 !important;
+        position: absolute !important;
+        transform: none !important;
+    }.table-responsive {
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .card-body {
+        overflow: visible !important;
+    }
+
+    .dropdown,
+    .dropdown-menu {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        z-index: 999999 !important;
+    }
+    overflow: visible !important;
+</style>
+<h2>EmployeeVillageSurveyList</h2>
+
+<!-- Begin Wrapper -->
+<div class="main-wrapper">
+
+
+
+    <div class="page-wrapper">
+
+        <!-- Start Content -->
+        <div class="content pb-0">
+
+
+
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Voter List</h4>
+                        </div>
+                        <div class="card-body">
+
+
+
+                            <!-- Top Buttons -->
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+                                <!-- Search -->
+                                <div class="d-flex gap-2">
+
+                                    <input type="text"
+                                           id="globalSearch"
+                                           class="form-control"
+                                           placeholder="Search anything...">
+
+
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="d-flex gap-2">
+
+                                    <!-- Export Excel -->
+                                    <button type="button"
+                                            class="btn btn-success"
+                                            onclick="exportTableToExcel('surveyTable')">
+                                        <i class="ti ti-file-export"></i> Export Excel
+                                    </button>
+
+                                    <!-- Print -->
+                                    <button type="button"
+                                            class="btn btn-primary"
+                                            onclick="printTable()">
+
+                                        <i class="ti ti-printer me-1"></i>
+                                        Print
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Table -->
+                            <div class="table-responsive">
+
+                                <table class="table mb-0" id="surveyTable">
+
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Voter Name</th>
+                                            <th>MobileNo</th>
+                                            <th>VoterId</th>
+                                            <th>Gender</th>
+                                            <th>Age</th>
+                                            <th>Action</th>
+
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+
+                                        @{
+                                            int count = 1;
+                                        }
+
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+
+                                                <th scope="row">@count</th>
+
+                                                <td class="name">
+                                                    <h6 class="mb-0 fs-14 fw-semibold">
+                                                        @item.Name
+                                                    </h6>
+                                                </td>
+                                                <td>@item.MobileNo</td>
+                                                <td>@item.VoterId</td>
+                                                <td>@item.Gender</td>
+                                                <td>@item.Age</td>
+
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-light btn-sm dropdown-toggle"
+                                                                type="button"
+                                                                data-bs-toggle="dropdown"
+                                                                aria-expanded="false">
+                                                            Action
+                                                        </button>
+
+                                                        <ul class="dropdown-menu">
+
+
+
+
+                                                            <li>
+                                                                <a class="dropdown-item"
+                                                                   href="@Url.Action("ViewVoterDetails", "Admin", new { id = item.Id })">
+                                                                    <i class="ti ti-eye me-2"></i> View
+                                                                </a>
+                                                            </li>
+
+                                                        </ul>
+                                                    </div>
+                                                </td>
+
+
+                                            </tr>
+
+                                            count++;
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+
+
+
+
+
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+                            @if (TempData["DeleteMessage"] != null)
+                            {
+                                <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Deleted',
+            text: '@TempData["DeleteMessage"]',
+            confirmButtonColor: '#d33'
+        });
+                                </script>
+                            }
+
+
+                        </div> <!-- end card-body -->
+                    </div> <!-- end card -->
+                </div> <!-- end col -->
+
+            </div>
+            <!-- end row -->
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+
+    $(document).on("click", ".assignVillageBtn", function () {
+
+        var surveyerId = $(this).data("id");
+
+        $("#surveyerId").val(surveyerId);
+
+        $(".villageCheckbox").prop("checked", false);
+
+        $.ajax({
+            url: '/Admin/GetAssignedVillage',
+            type: 'GET',
+            data: { surveyerId: surveyerId },
+            success: function (response) {
+
+                $.each(response, function (i, item) {
+
+                    $("#village_" + item)
+                        .prop("checked", true);
+
+                });
+            }
+        });
+
+    });
+
+    $("#saveVillageBtn").click(function () {
+
+        var villageIds = [];
+
+        $(".villageCheckbox:checked").each(function () {
+
+            villageIds.push($(this).val());
+
+        });
+
+        $.ajax({
+            url: '/Admin/SaveAssignedVillage',
+            type: 'POST',
+            traditional: true,
+            data: {
+                surveyerId: $("#surveyerId").val(),
+                villageIds: villageIds
+            },
+            success: function (response) {
+
+                alert(response);
+
+                $("#assignVillageModal").modal("hide");
+            }
+        });
+
+    });
+
+</script>
+<!-- Search Script -->
+<script>
+
+    $(document).ready(function () {
+
+        $("#globalSearch").on("keyup", function () {
+
+            var value = $(this).val().toLowerCase();
+
+            $("#tableBody tr").filter(function () {
+
+                $(this).toggle(
+                    $(this).text().toLowerCase().indexOf(value) > -1
+                );
+
+            });
+
+        });
+
+    });
+
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+
+    function exportTableToExcel(tableID) {
+
+        var table = document.getElementById(tableID);
+
+        var workbook = XLSX.utils.table_to_book(table, {
+            sheet: "SurveyData"
+        });
+
+        XLSX.writeFile(workbook, "SurveyData.xlsx");
+    }
+
+</script>
+
+<!-- Print Script -->
+<script>
+
+    function printTable() {
+
+        var table = document.getElementById('surveyTable').cloneNode(true);
+
+        // Hide Action & Assign Village column
+        var rows = table.querySelectorAll("tr");
+
+        rows.forEach(row => {
+
+            // 7 = Action column
+            // 8 = Assign Village column
+            if (row.cells[6]) row.deleteCell(6);
+
+        });
+
+        var printContents = table.outerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = `
+            <html>
+            <head>
+                <title>Print</title>
+
+                <style>
+
+                    body{
+                        margin:0;
+                        padding:20px;
+                        font-family:Arial;
+                    }
+
+                    table{
+                        width:100%;
+                        border-collapse:collapse;
+                    }
+
+                    table, th, td{
+                        border:1px solid #000;
+                    }
+
+                    th, td{
+                        padding:10px;
+                        text-align:left;
+                    }
+
+                    img{
+                        width:50px;
+                        height:50px;
+                        object-fit:cover;
+                    }
+
+                </style>
+
+            </head>
+
+            <body>
+                ${printContents}
+            </body>
+
+            </html>`;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }
+
+</script>

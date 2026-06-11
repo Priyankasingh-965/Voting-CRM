@@ -1,0 +1,380 @@
+
+@model List<votersurvey.Models.tbl_BoothSurvey>
+@{
+    ViewBag.Title = "TotalSurveyList";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>TotalSurveyList</h2>
+
+<style>
+    .text-limit,
+    .text-limit-desc {
+        display: inline-block;
+        max-width: 220px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+</style>
+<div class="main-wrapper">
+    <div class="page-wrapper">
+
+        <!-- Start Content -->
+        <div class="content pb-0">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="card-title mb-0">Survey List</h4>
+
+                            <div class="d-flex gap-2 ms-auto">
+                                <!-- Export Excel -->
+
+                                <a href="@Url.Action("PrintAllBoothSurveys", "Admin")"
+                                   target="_blank"
+                                   class="btn btn-warning text-dark">
+                                    Print All Details
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-success"
+                                        onclick="exportTableToExcel('surveyTable')">
+                                    <i class="ti ti-file-export"></i> Export Excel
+                                </button>
+
+                                <!-- Print -->
+                                <button type="button"
+                                        class="btn btn-primary"
+                                        onclick="printTable()">
+                                    <i class="ti ti-printer me-1"></i>
+                                    Print
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+
+
+
+                            <!-- Top Filters -->
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+                                <!-- Left Side Filters -->
+                                <div class="row g-2 w-100">
+
+                                    <!-- Search -->
+                                    <div class="d-flex justify-content-between align-items-center w-100">
+
+                                        <div style="width:200px;">
+                                            <input type="text"
+                                                   id="searchName"
+                                                   class="form-control"
+                                                   placeholder="Search...">
+                                        </div>
+
+                                        <div>
+                                            <button class="btn btn-dark">
+                                                Total Count :
+                                                <span id="userCount">@Model.Count()</span>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <!-- Right Side Count -->
+                               
+
+                            </div>
+
+
+                            <!-- Table -->
+                            <div class="table-responsive" style="overflow: visible;">
+
+                                <table class="table mb-0 table-striped table-hover border" id="surveyTable">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Booth No</th>
+                                            @*<th>Village</th>*@
+                                            <th>Employee</th>
+                                            <th>Date</th>
+                                            <th>Total Castes (Est.)</th>
+                                            <th>Pradhan</th>
+                                            <th>VP Issues</th>
+                                            <th class="no-print text-center">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+
+                                        @{
+                                            int count = 1;
+                                            var dbContext = new votersurvey.Models.growup_dharmdbEntities();
+                                        }
+
+                                        @foreach (var item in Model)
+                                        {
+
+                                    <tr id="row_@item.Id">
+
+                                        <th scope="row">@count</th>
+
+                                        <td>@item.BoothNo</td>
+
+                                        @*<td>
+            @{
+                var villageName = dbContext.tbl_Panchayat
+                    .Where(x => x.Id == item.VillageId)
+                    .Select(x => x.PanchayatName)
+                    .FirstOrDefault();
+            }
+            <span >
+                @(string.IsNullOrEmpty(villageName) ? "-" : villageName)
+            </span>
+        </td>*@
+
+                                        <td>
+                                            @{
+                                                var employeeName = dbContext.SurveyForms
+                                                    .Where(x => x.Id == item.SurveyEmployeeId)
+                                                    .Select(x => x.FullName)
+                                                    .FirstOrDefault();
+                                            }
+                                            @(string.IsNullOrEmpty(employeeName) ? "-" : employeeName)
+                                        </td>
+
+                                        <td>@(item.CreateDate.HasValue ? item.CreateDate.Value.ToString("dd MMM yyyy") : "-")</td>
+
+                                        <td>
+                                            @{
+                                                int totalCastes = (item.Jaat ?? 0) + (item.Gujjar ?? 0) + (item.Dalit ?? 0) + (item.OBC ?? 0) + (item.Alpasankhyak ?? 0) + (item.Anya_Caste ?? 0);
+                                            }
+                                            <span>@totalCastes</span>
+                                        </td>
+
+                                        <td>@item.Pradhan1st_Name</td>
+
+                                        <td>
+                                            @if (item.VP_Paani == true)
+                                            {<span class="badge bg-primary" title="Water Issue"><i class="ti ti-droplet"></i> Water</span>}
+                                            @if (item.VP_Sadak == true)
+                                            {<span class="badge bg-secondary" title="Road Issue"><i class="ti ti-road"></i> Road</span>}
+                                            @if (item.VP_Bijli == true)
+                                            {<span class="badge bg-warning text-dark" title="Electricity Issue"><i class="ti ti-bolt"></i> Power</span>}
+                                        </td>
+
+                                        <td class="no-print text-center">
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-secondary dropdown-toggle"
+                                                        type="button"
+                                                        data-bs-toggle="dropdown">
+                                                    Action
+                                                </button>
+
+                                                <ul class="dropdown-menu">
+                                                    <li>
+                                                        <a class="dropdown-item"
+                                                           href="@Url.Action("BoothSurveyDetails", "Admin", new { id = item.Id })">
+                                                            <i class="ti ti-eye"></i> View
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="javascript:void(0)"
+                                                           class="dropdown-item text-danger delete-btn"
+                                                           data-id="@item.Id">
+                                                            <i class="ti ti-trash"></i> Delete
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+
+                                    count++;
+                                }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+
+
+
+
+
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+                            @if (TempData["DeleteMessage"] != null)
+                            {
+                                <script>
+                               Swal.fire({
+                                   icon: 'success',
+                                   title: 'Deleted',
+                                   text: '@TempData["DeleteMessage"]',
+                                   confirmButtonColor: '#d33'
+                               });
+                                </script>
+                            }
+
+
+                        </div> <!-- end card-body -->
+                    </div> <!-- end card -->
+                </div> <!-- end col -->
+
+            </div>
+            <!-- end row -->
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+        // Search functionality that also updates the total count
+        $("#searchName").on("keyup", function () {
+            var value = $(this).val().toLowerCase();
+            var visibleCount = 0;
+
+            $("#tableBody tr").filter(function () {
+                var isMatch = $(this).text().toLowerCase().indexOf(value) > -1;
+                $(this).toggle(isMatch);
+                if (isMatch) {
+                    visibleCount++;
+                }
+            });
+
+            $("#userCount").text(visibleCount);
+        });
+    });
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+    function exportTableToExcel(tableID) {
+
+        var table = document.getElementById(tableID);
+
+        var workbook = XLSX.utils.table_to_book(table, {
+            sheet: "SurveyData"
+        });
+
+        XLSX.writeFile(workbook, "SurveyData.xlsx");
+    }</script>
+
+<!-- Print Script -->
+<script>
+    function printTable() {
+
+        var printContents = document.getElementById('surveyTable').outerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = `
+        <html>
+        <head>
+            <title>Print</title>
+
+            <style>
+                body {
+                    margin:0;
+                    padding:0;
+                    font-family:Arial;
+                }
+
+                table {
+                    width:100%;
+                    border-collapse:collapse;
+                }
+
+                table, th, td {
+                    border:1px solid #000;
+                }
+
+                th, td {
+                    padding:10px;
+                    text-align:left;
+                }
+
+                .no-print {
+                    display:none !important;
+                }
+            </style>
+
+        </head>
+
+        <body>
+            ${printContents}
+        </body>
+        </html>
+    `;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }</script>
+
+<script>
+    $(document).on("click", ".delete-btn", function () {
+
+        var id = $(this).data("id");
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This survey will be deleted permanently!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, Delete'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: '@Url.Action("DeleteSurvey","Admin")',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function () {
+
+                        $("#row_" + id).remove();
+
+                        var count = parseInt($("#userCount").text());
+                        $("#userCount").text(count - 1);
+
+                        Swal.fire(
+                            'Deleted!',
+                            'Survey deleted successfully.',
+                            'success'
+                        );
+                    },
+                    error: function () {
+                        Swal.fire(
+                            'Error!',
+                            'Something went wrong.',
+                            'error'
+                        );
+                    }
+                });
+            }
+
+        });
+
+    });
+</script>

@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from crms.dreamstechnologies.com/html/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 12 May 2026 08:35:35 GMT -->
+<head>
+
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Dashboard | CRMS - Advanced Bootstrap 5 Admin Template for Customer Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Streamline your business with our advanced CRM template. Easily integrate and customize to manage sales, support, and customer interactions efficiently. Perfect for any business size">
+    <meta name="keywords"
+          content="Advanced CRM template, customer relationship management, business CRM, sales optimization, customer support software, CRM integration, customizable CRM, business tools, enterprise CRM solutions">
+    <meta name="author" content="Dreams Technologies">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="AdminAssets/assets/img/favicon.png">
+
+    <!-- Apple Icon -->
+    <link rel="apple-touch-icon" href="AdminAssets/assets/img/apple-icon.png">
+
+    <!-- Theme Config Js -->
+    <script src="/assets/js/theme-script.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+
+    <!-- Tabler Icon CSS -->
+    <link rel="stylesheet" href="/assets/plugins/tabler-icons/tabler-icons.min.css">
+
+    <!-- Simplebar CSS -->
+    <link rel="stylesheet" href="/assets/plugins/simplebar/simplebar.min.css">
+
+    <!-- Datatable CSS -->
+    <link rel="stylesheet" href="/assets/plugins/datatables/css/dataTables.bootstrap5.min.css">
+
+    <!-- Daterangepicker CSS -->
+    <link rel="stylesheet" href="/assets/plugins/daterangepicker/daterangepicker.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css" id="app-style">
+</head>
+
+<body>
+
+    <!-- Begin Wrapper -->
+    <div class="main-wrapper">
+
+        <!-- Topbar Start -->
+        <header class="navbar-header">
+            <div class="page-container topbar-menu">
+                <div class="d-flex align-items-center gap-2">
+
+                    <!-- Logo -->
+                    <a href="/Admin/Index" class="logo">
+
+                        <!-- Logo Normal -->
+                        <span class="logo-light">
+                            <span class="logo-lg"><img src="~/Images/Election_Logo.jpg" alt="logo"></span>
+
+                            <span class="logo-sm"><img src="~/Images/Election_Logo.jpg" alt="small logo"></span>
+                        </span>
+
+                        <!-- Logo Dark -->
+                        <span class="logo-dark">
+                            <span class="logo-lg"><img src="~/Images/lo" alt="dark logo"></span>
+                        </span>
+                    </a>
+
+                    <!-- Sidebar Mobile Button -->
+                    <a id="mobile_btn" class="mobile-btn" href="#sidebar">
+                        <i class="ti ti-menu-deep fs-24"></i>
+                    </a>
+
+                    <button class="sidenav-toggle-btn btn border-0 p-0" id="toggle_btn2">
+                        <i class="ti ti-arrow-bar-to-right"></i>
+                    </button>
+
+
+
+                </div>
+
+                <div class="d-flex align-items-center">
+
+
+                    <!-- User Dropdown -->
+                    <div class="dropdown profile-dropdown d-flex align-items-center justify-content-center">
+                        <a href="javascript:void(0);"
+                           class="topbar-link dropdown-toggle drop-arrow-none position-relative"
+                           data-bs-toggle="dropdown" data-bs-offset="0,22" aria-haspopup="false" aria-expanded="false">
+                            <img src="~/Images/Election.jpg" width="38" class="rounded-1 d-flex"
+                                 alt="user-image">
+                            <span class="online text-success">
+                                <i class="ti ti-circle-filled d-flex bg-white rounded-circle border border-1 border-white"></i>
+                            </span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-md p-2">
+
+
+                            <!-- Item-->
+                            <div class="pt-2 mt-2 border-top">
+                                <a href="/Admin/Logout" class="dropdown-item text-danger">
+                                    <i class="ti ti-logout me-1 fs-17 align-middle"></i>
+                                    <span class="align-middle">Sign Out</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+        <!-- Topbar End -->
+        <!-- Search Modal -->
+        <div class="modal fade" id="searchModal">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content bg-transparent">
+                    <div class="card shadow-none mb-0">
+                        <div class="px-3 py-2 d-flex flex-row align-items-center" id="search-top">
+                            <i class="ti ti-search fs-22"></i>
+                            <input type="search" class="form-control border-0" placeholder="Search">
+                            <button type="button" class="btn p-0" data-bs-dismiss="modal" aria-label="Close">
+                                <i class="ti ti-x fs-22"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidenav Menu Start -->
+        <div class="sidebar" id="sidebar">
+
+            <!-- Start Logo -->
+            <div class="sidebar-logo">
+                <div>
+                    <!-- Logo Normal -->
+                    <a href="/Admin/index" class="logo logo-normal">
+                        <img src="/assets/img/logo.svg" alt="Logo">
+                    </a>
+
+                    <!-- Logo Small -->
+                    <a href="/Admin/index" class="logo-small">
+                        <img src="/assets/img/logo.svg" alt="Logo">
+                    </a>
+
+                    <!-- Logo Dark -->
+                    <a href="/Admin/index" class="dark-logo">
+                        <img src="/assets/img/logo.svg" alt="Logo">
+                    </a>
+                </div>
+                <button class="sidenav-toggle-btn btn border-0 p-0 active" id="toggle_btn">
+                    <i class="ti ti-arrow-bar-to-left"></i>
+                </button>
+
+                <!-- Sidebar Menu Close -->
+                <button class="sidebar-close">
+                    <i class="ti ti-x align-middle"></i>
+                </button>
+            </div>
+            <!-- End Logo -->
+            <!-- Sidenav Menu -->
+            <div class="sidebar-inner" data-simplebar>
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul>
+                        <li class="menu-title"><span>Main Menu</span></li>
+                        <li>
+                            <ul>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);" class="active subdrop">
+                                        <i class="ti ti-dashboard"></i><span>Dashboard</span><span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        @*<li><a href="/Admin/Index" class="active">Master</a></li>*@
+                                        <li class="submenu submenu-two">
+                                            <a href="javascript:void(0);">
+                                                Constituency Master<span class="menu-arrow inside-submenu"></span>
+                                            </a>
+                                            <ul>
+                                                <li><a href="/Admin/AddState">State</a></li>
+                                                <li><a href="/Admin/AddDistrict">District</a></li>
+                                                <li><a href="/Admin/AddAssembly">Assembly</a></li>
+                                                @*<li><a href="call-history.html">Lok Sabha</a></li>*@
+                                                <li><a href="/Admin/AddBlock">Block</a></li>
+                                                <li><a href="/Admin/AddPanchayat">Panchayat</a></li>
+                                                <li><a href="/Admin/AddBooth">Booth</a></li>
+                                            </ul>
+                                        </li>
+                                        @*<li><a href="#">Chat</a></li>*@
+
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-brand-airtable"></i><span>Survey Management</span><span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="/Admin/AddSurveyer">Add Survey Worker</a></li>
+                                        <li><a href="/Admin/SurveyerList">Worker List</a></li>
+                                        <li><a href="/Admin/TotalSurveyList">Total Survey List</a></li>
+                                        <li>
+                                            <a href="/Admin/TotalSurveyList?type=today">Today Survey List</a>
+                                        </li>
+                                        @*<li>
+                                            <a href="/Admin/BoothServeyList">Booth Servey List</a>
+                                        </li>*@
+
+
+                                        @*<li>
+            <a href="/Admin/PanchayatVoteReport">PanchayatWiseReport</a>
+        </li>
+        <li>
+            <a href="/Admin/CandidateWiseReport">CandidateWiseReport</a>
+        </li>
+        <li>
+            <a href="/Admin/PartyWiseReport">PartyWiseReport</a>
+        </li>*@
+
+
+
+                                        @*<li><a href="chat.html">Assign Village</a></li>*@
+                                        @*<li class="submenu submenu-two">
+            <a href="javascript:void(0);">
+                Call<span class="menu-arrow inside-submenu"></span>
+            </a>
+            <ul>
+                <li><a href="video-call.html">Video Call</a></li>
+                <li><a href="audio-call.html">Audio Call</a></li>
+                <li><a href="call-history.html">Call History</a></li>
+            </ul>
+        </li>
+        <li><a href="calendar.html">Calendar</a></li>
+        <li><a href="email.html">Email</a></li>
+        <li><a href="todo.html">To Do</a></li>
+        <li><a href="notes.html">Notes</a></li>
+        <li><a href="file-manager.html">File Manager</a></li>
+        <li><a href="social-feed.html">Social Feed</a></li>
+        <li><a href="kanban-view.html">Kanban</a></li>
+        <li><a href="invoice.html">Invoices</a></li>*@
+                                    </ul>
+                                </li>
+
+
+                                @*<li class="submenu">
+                                    <a href="#">
+                                        <i class="ti ti-layout-grid"></i><span>Layouts</span>
+                                        <span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="/Admin/BannerList">Banners</a></li>
+                                        <li><a href="/Admin/AddNews">News & Updates</a></li>
+                                        <li><a href="/Admin/AddGallery">Add Gallery</a></li>
+
+                                    </ul>
+                                </li>*@
+                                @*<li class="submenu">
+                                    <a href="javascript:void(0);">
+                                        <i class="ti ti-brand-airtable"></i><span>Campaign Management</span><span class="menu-arrow"></span>
+                                    </a>
+                                    <ul>
+                                        <li><a href="/Admin/JoinCampaignList">Campaign Joiner List</a></li>
+
+                                    </ul>
+                                </li>*@
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+            @RenderBody()
+            <footer class="footer d-block d-md-flex justify-content-between text-md-start text-center">
+                <p class="mb-md-0 mb-1">
+                    Copyright &copy;
+                    <script>document.write(new Date().getFullYear())</script> <a href="javascript:void(0);"
+                                                                                 class="link-primary text-decoration-underline">CRMS</a>
+                </p>
+                <div class="d-flex align-items-center gap-2 footer-links justify-content-center justify-content-md-end">
+                    @*<a href="javascript:void(0);">About</a>
+                        <a href="javascript:void(0);">Terms</a>
+                        <a href="javascript:void(0);">Contact Us</a>*@
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap Core JS -->
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Simplebar JS -->
+    <script src="/assets/plugins/simplebar/simplebar.min.js"></script>
+
+    <!-- Datatable JS -->
+    <script src="/assets/plugins/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="/assets/plugins/datatables/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Daterangepicker JS -->
+    <script src="/assets/js/moment.min.js"></script>
+    <script src="/assets/plugins/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Apexchart JS -->
+    <script src="/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="/assets/plugins/apexchart/chart-data.js"></script>
+
+    <!-- Custom Json Js -->
+    <script src="/assets/json/dashboard.js"></script>
+
+    <!-- Main JS -->
+    <script src="/assets/js/script.js"></script>
+</body>
+
+
+<!-- Mirrored from crms.dreamstechnologies.com/html/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 12 May 2026 08:37:14 GMT -->
+</html>

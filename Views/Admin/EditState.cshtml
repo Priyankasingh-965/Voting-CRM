@@ -1,0 +1,99 @@
+﻿
+@model votersurvey.Models.tbl_State
+
+@{
+    ViewBag.Title = "EditState";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>EditState</h2>
+
+
+
+
+<div class="page-wrapper">
+
+    <!-- Start Content -->
+    <div class="content pb-0">
+
+
+
+
+
+        <form method="post" action="/Admin/UpdateState" enctype="multipart/form-data">
+
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="row">
+
+                <div class="col-xl-12">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h5 class="card-title">Update Surveyer</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <!-- Full Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text"
+                                               name="StateName"
+                                               value="@Model.StateName"
+                                               class="form-control"
+                                               placeholder="Enter State Name">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="d-flex justify-content-end gap-2">
+
+
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="ti ti-device-floppy"></i> Update
+                                        </button>
+                                        <a href="/Admin/StateList" class="btn btn-info">
+                                            <i class="ti ti-list"></i> View List
+                                        </a>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '@TempData["SuccessMessage"]',
+            confirmButtonColor: '#3085d6'
+        });
+            </script>
+        }
+    </div>
+
+
+</div>
+
+

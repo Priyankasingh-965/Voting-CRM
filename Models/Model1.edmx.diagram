@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="85b1c574a219437e8ed63bf788bd5b78" Name="Diagram1" ZoomLevel="65">
+        <EntityTypeShape EntityType="growup_dharmdbModel.SurveyForm" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Admin" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Assembly" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_banners" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Block" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Booth" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_District" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Gallery" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_JoinCampaign" Width="1.5" PointX="6.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_News" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_Panchayat" Width="1.5" PointX="8.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_State" Width="1.5" PointX="8.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.Tbl_Survey_ManageMent" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_AdminLogin" Width="1.5" PointX="3.375" PointY="9.75" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_BoothSurvey" Width="1.5" PointX="9.375" PointY="9.75" />
+        <EntityTypeShape EntityType="growup_dharmdbModel.tbl_JanmatSurvey" Width="1.5" PointX="11.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

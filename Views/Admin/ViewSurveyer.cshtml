@@ -1,0 +1,278 @@
+﻿@model votersurvey.Models.SurveyForm
+
+
+@{
+    ViewBag.Title = "ViewSurveyer";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>ViewSurveyer</h2>
+
+
+
+<div class="page-wrapper">
+
+    <!-- Start Content -->
+    <div class="content pb-0">
+
+
+
+
+
+        <form method="post" action="/Admin/UpdateSurveyer" enctype="multipart/form-data">
+
+
+            <div class="row">
+
+                <div class="col-xl-12">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h5 class="card-title">Surveyer Detail</h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <!-- Full Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text"
+                                               name="FullName"
+                                               value="@Model.FullName"
+                                               class="form-control"
+                                               placeholder="Enter Full Name" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Father Name -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Father Name</label>
+                                        <input type="text"
+                                               name="FatherName"
+                                               value="@Model.FatherName"
+                                               class="form-control"
+                                               placeholder="Enter Father Name" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Mobile Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Mobile Number</label>
+                                        <input type="text"
+                                               name="MobileNumber"
+                                               value="@Model.MobileNumber"
+                                               class="form-control"
+                                               placeholder="Enter Mobile Number" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Alternate Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Alternate Number</label>
+                                        <input type="text"
+                                               name="AlternateNumber"
+                                               value="@Model.AlternateNumber"
+                                               class="form-control"
+                                               placeholder="Enter Alternate Number" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email"
+                                               name="Email"
+                                               value="@Model.Email"
+                                               class="form-control"
+                                               placeholder="Enter Email" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Address</label>
+                                        <textarea name="Address"
+                                                  class="form-control"
+                                                  rows="1"
+                                                  placeholder="Enter Address" readonly>@Model.Address</textarea>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">State</label>
+                                        <input type="text"
+                                               name="District"
+                                               value="@Model.State"
+                                               class="form-control"
+                                               placeholder="Enter State" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- District -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">District</label>
+                                        <input type="text"
+                                               name="District"
+                                               value="@Model.District"
+                                               class="form-control"
+                                               placeholder="Enter District" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Aadhaar Number -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Aadhaar Number</label>
+                                        <input type="text"
+                                               name="AadhaarNumber"
+                                               value="@Model.AadhaarNumber"
+                                               class="form-control"
+                                               placeholder="Enter Aadhaar Number" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Voter ID -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Voter ID</label>
+                                        <input type="text"
+                                               name="VoterID"
+                                               value="@Model.VoterID"
+                                               class="form-control"
+                                               placeholder="Enter Voter ID" readonly>
+                                    </div>
+                                </div>
+                                <!-- Joining Date -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Joining Date</label>
+                                        <input type="date"
+                                               name="JoiningDate"
+                                               value="@(Model.JoiningDate != null ? Convert.ToDateTime(Model.JoiningDate).ToString("yyyy-MM-dd") : "")"
+                                               class="form-control" readonly>
+                                    </div>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="text"
+                                               name="Password"
+                                               value="@Model.Password"
+                                               class="form-control"
+                                               placeholder="Enter Password" readonly>
+                                    </div>
+                                </div>
+                                <!-- Current Image -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">User Image</label>
+
+                                        <img src="@Model.UserImage"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit:cover; border-radius:10px;" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Adhar Image</label>
+
+                                        <img src="@Model.AdharImage"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit:cover; border-radius:10px;" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Pan Card Image</label>
+
+                                        <img src="@Model.PanImage"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit:cover; border-radius:10px;" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">VoterId Image</label>
+
+                                        <img src="@Model.VoterIdImage"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit:cover; border-radius:10px;" />
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Driving License Image</label>
+
+                                        <img src="@Model.DrivingLicenseImage"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit:cover; border-radius:10px;" />
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Buttons -->
+                                <div class="col-lg-12">
+                                    <div class="text-end">
+
+                                        <!-- Back Button -->
+                                        <a href="/Admin/SurveyerList" class="btn btn-secondary me-2">
+                                            <i class="ti ti-arrow-left"></i> Back to List
+                                        </a>
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '@TempData["SuccessMessage"]',
+            confirmButtonColor: '#3085d6'
+        });
+            </script>
+        }
+    </div>
+
+
+</div>
+
+

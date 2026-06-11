@@ -1,0 +1,283 @@
+﻿@model List<votersurvey.Models.BoothVM>
+
+@{
+    ViewBag.Title = "BoothList";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>BoothList</h2>
+
+
+
+
+
+
+<div class="main-wrapper">
+
+
+
+    <div class="page-wrapper">
+
+        <!-- Start Content -->
+        <div class="content pb-0">
+
+
+
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Booth List</h4>
+                        </div>
+                        <div class="card-body">
+
+
+
+                            <!-- Top Buttons -->
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+                                <!-- Search -->
+                                <div class="d-flex gap-2">
+
+                                    <input type="text"
+                                           id="searchName"
+                                           class="form-control"
+                                           placeholder="Search.....">
+
+
+
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="d-flex gap-2">
+
+                                    <!-- Export Excel -->
+                                    <button type="button"
+                                            class="btn btn-success"
+                                            onclick="exportTableToExcel('surveyTable')">
+                                        <i class="ti ti-file-export"></i> Export Excel
+                                    </button>
+
+                                    <!-- Print -->
+                                    <button type="button"
+                                            class="btn btn-primary"
+                                            onclick="printTable()">
+
+                                        <i class="ti ti-printer me-1"></i>
+                                        Print
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Table -->
+                            <div class="table-responsive">
+
+                                <table class="table mb-0" id="surveyTable">
+
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>State</th>
+                                            <th>District</th>
+                                            <th>Assembly</th>
+                                            <th>Block</th>
+                                            <th>Panchayat</th>
+                                            <th>Booth</th>
+                                            <th class="no-print">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tableBody">
+
+                                        @{
+                                            int count = 1;
+                                        }
+
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+
+                                                <th scope="row">@count</th>
+
+                                                <td class="name">
+                                                    <h6 class="mb-0 fs-14 fw-semibold">
+                                                        @item.StateName
+                                                    </h6>
+                                                </td>
+                                                <td class="district">
+                                                    @item.DistrictName
+                                                </td>
+
+                                                <td class="AssemblyName">
+                                                    @item.AssemblyName
+                                                </td>
+                                                <td class="AssemblyName">
+                                                    @item.BlockName
+                                                </td>
+                                                <td class="AssemblyName">
+                                                    @item.PanchayatName
+                                                </td>
+                                                <td class="AssemblyName">
+                                                    @item.BoothName
+                                                </td>
+
+
+                                                <td class="no-print">
+
+                                                    <!-- Edit -->
+                                                    <a href="@Url.Action("EditBooth", "Admin", new { id = item.Id })"
+                                                       class="link-reset fs-18 p-1"
+                                                       onclick="return confirm('Are you sure want to edit ?')">
+
+                                                        <i class="ti ti-pencil"></i>
+                                                    </a>
+
+                                                    <!-- Delete -->
+                                                    <a href="@Url.Action("DeleteBooth", "Admin", new { id = item.Id })"
+                                                       class="link-reset fs-18 p-1"
+                                                       onclick="return confirm('Are you sure want to delete this data?')">
+
+                                                        <i class="ti ti-trash"></i>
+                                                    </a>
+
+
+                                                </td>
+
+                                            </tr>
+
+                                            count++;
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+
+
+                            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+                            @if (TempData["DeleteMessage"] != null)
+                            {
+                                <script>
+                               Swal.fire({
+                                   icon: 'success',
+                                   title: 'Deleted',
+                                   text: '@TempData["DeleteMessage"]',
+                                   confirmButtonColor: '#d33'
+                               });
+                                </script>
+                            }
+
+
+                        </div> <!-- end card-body -->
+                    </div> <!-- end card -->
+                </div> <!-- end col -->
+
+            </div>
+            <!-- end row -->
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+<!-- Search Script -->
+<script>
+    $(document).ready(function () {
+
+        $("#searchName").on("keyup", function () {
+
+            var value = $(this).val().toLowerCase();
+
+            $("#tableBody tr").filter(function () {
+
+                $(this).toggle(
+                    $(this).text().toLowerCase().indexOf(value) > -1
+                );
+
+            });
+
+        });
+
+    });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+    function exportTableToExcel(tableID) {
+
+        var table = document.getElementById(tableID);
+
+        var workbook = XLSX.utils.table_to_book(table, {
+            sheet: "SurveyData"
+        });
+
+        XLSX.writeFile(workbook, "SurveyData.xlsx");
+    }</script>
+
+<!-- Print Script -->
+<script>
+    function printTable() {
+
+        var printContents = document.getElementById('surveyTable').outerHTML;
+        var originalContents = document.body.innerHTML;
+
+        document.body.innerHTML = `
+        <html>
+        <head>
+            <title>Print</title>
+
+            <style>
+                body {
+                    margin:0;
+                    padding:0;
+                    font-family:Arial;
+                }
+
+                table {
+                    width:100%;
+                    border-collapse:collapse;
+                }
+
+                table, th, td {
+                    border:1px solid #000;
+                }
+
+                th, td {
+                    padding:10px;
+                    text-align:left;
+                }
+
+                .no-print {
+                    display:none !important;
+                }
+            </style>
+
+        </head>
+
+        <body>
+            ${printContents}
+        </body>
+        </html>
+    `;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }</script>
+
+

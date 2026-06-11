@@ -1,0 +1,793 @@
+@model votersurvey.Models.tbl_BoothSurvey
+@{
+    ViewBag.Title = "Booth Survey Details";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    string resolvedBoothName = "";
+    string resolvedVillageName = "";
+    string resolvedEmployeeName = "";
+
+    using (var db = new votersurvey.Models.growup_dharmdbEntities())
+    {
+        if (!string.IsNullOrEmpty(Model.BoothNo))
+        {
+            resolvedBoothName = db.tbl_Booth.Where(x => x.Id.ToString() == Model.BoothNo).Select(x => x.BoothName).FirstOrDefault() ?? "";
+        }
+        if (Model.VillageId.HasValue)
+        {
+            resolvedVillageName = db.tbl_Panchayat.Where(x => x.Id == Model.VillageId.Value).Select(x => x.PanchayatName).FirstOrDefault() ?? "";
+        }
+        if (Model.SurveyEmployeeId.HasValue)
+        {
+            resolvedEmployeeName = db.SurveyForms.Where(x => x.Id == Model.SurveyEmployeeId.Value).Select(x => x.FullName).FirstOrDefault() ?? "";
+        }
+    }
+}
+
+<div class="page-wrapper">
+    <div class="content">
+
+        <!-- Top Header & Back Action -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h3 class="page-title text-primary mb-1">Booth Survey Details</h3>
+                <p class="text-muted mb-0">Complete survey profile and demographics report for Booth No: @Model.BoothNo</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button"
+                        class="btn btn-success"
+                        onclick="exportPageToExcel()">
+                    <i class="ti ti-file-export"></i> Export Excel
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        onclick="printPage()">
+                    <i class="ti ti-printer"></i> Print
+                </button>
+
+                <a href="@Url.Action("BoothServeyList", "Admin")"
+                   class="btn btn-secondary">
+                    <i class="ti ti-arrow-narrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+
+        <div id="printArea">
+
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <!-- 1. Basic & Survey Details -->
+                    <!--<div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex align-items-center">
+                    <i class="ti ti-info-circle fs-20 me-2 text-white"></i>
+                    <h4 class="card-title mb-0 text-white">Basic & Survey Details</h4>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-bordered mb-0 align-middle">
+                            <tbody>
+                                <tr>
+                                    <th width="20%" class="bg-light text-secondary">Survey ID</th>
+                                    <td><span class="badge bg-soft-primary text-primary fs-13">#@Model.Id</span></td>
+                                    <th width="20%" class="bg-light text-secondary">Created Date</th>
+                                    <td>@(Model.CreateDate.HasValue ? Model.CreateDate.Value.ToString("dd MMM yyyy hh:mm tt") : "N/A")</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-secondary">Booth No</th>
+                                    <td><strong>@Model.BoothNo</strong></td>
+                                    <th class="bg-light text-secondary">Booth Name</th>
+                                    <td>@(string.IsNullOrEmpty(resolvedBoothName) ? Model.BoothName : resolvedBoothName)</td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-secondary">Village / Panchayat ID</th>
+                                    <td>@Model.VillageId</td>
+                                    <th class="bg-light text-secondary">Village / Panchayat Name</th>
+                                    <td><span class="text-dark font-weight-medium">@resolvedVillageName</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-light text-secondary">Surveyor ID</th>
+                                    <td>@Model.SurveyEmployeeId</td>
+                                    <th class="bg-light text-secondary">Surveyor Employee Name</th>
+                                    <td>
+                                        <span class="text-primary font-weight-medium">
+                                            @(string.IsNullOrEmpty(ViewBag.EmployeeName) ? "N/A" : ViewBag.EmployeeName)
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>-->
+                    <!-- 2. Caste Population Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-success text-white d-flex align-items-center">
+                            <i class="ti ti-users fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Caste Population Statistics</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Caste Name / Category</th>
+                                            <th>Voter Strength Count</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Jaat</strong></td>
+                                            <td>@(Model.Jaat?.ToString() ?? "0")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Gujjar</strong></td>
+                                            <td>@(Model.Gujjar?.ToString() ?? "0")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Dalit</strong></td>
+                                            <td>@(Model.Dalit?.ToString() ?? "0")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>OBC</strong></td>
+                                            <td>@(Model.OBC?.ToString() ?? "0")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Alpasankhyak (Minority)</strong></td>
+                                            <td>@(Model.Alpasankhyak?.ToString() ?? "0")</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Anya Caste (Others)</strong></td>
+                                            <td>@(Model.Anya_Caste?.ToString() ?? "0")</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot class="table-light font-weight-bold">
+                                        <tr>
+                                            <td><strong>Total Demographics Strength</strong></td>
+                                            <td><strong>@((Model.Jaat ?? 0) + (Model.Gujjar ?? 0) + (Model.Dalit ?? 0) + (Model.OBC ?? 0) + (Model.Alpasankhyak ?? 0) + (Model.Anya_Caste ?? 0))</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Pradhan Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-warning text-dark d-flex align-items-center">
+                            <i class="ti ti-user-shield fs-20 me-2 text-dark"></i>
+                            <h4 class="card-title mb-0 text-dark">Pradhan Details (Village Head)</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Pradhan Category</th>
+                                            <th>Name</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1st Pradhan</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan1st_Name) ? "-" : Model.Pradhan1st_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan1st_Jaati) ? "-" : Model.Pradhan1st_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan1st_Mobile) ? "-" : Model.Pradhan1st_Mobile)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2nd Pradhan</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan2nd_Name) ? "-" : Model.Pradhan2nd_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan2nd_Jaati) ? "-" : Model.Pradhan2nd_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan2nd_Mobile) ? "-" : Model.Pradhan2nd_Mobile)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>3rd Pradhan</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan3rd_Name) ? "-" : Model.Pradhan3rd_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan3rd_Jaati) ? "-" : Model.Pradhan3rd_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Pradhan3rd_Mobile) ? "-" : Model.Pradhan3rd_Mobile)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mir Sahab Muslim</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.MirSahabName) ? "-" : Model.MirSahabName)</td>
+                                            <td></td>
+                                            <td>@(string.IsNullOrEmpty(Model.MirSahabContactNumber) ? "-" : Model.MirSahabContactNumber)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Janpratinidhi (JP) Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-info text-white d-flex align-items-center">
+                            <i class="ti ti-users-group fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Janpratinidhi (JP) Details (Year: @(string.IsNullOrEmpty(Model.JP_Varsh) ? "N/A" : Model.JP_Varsh))</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>JP Category</th>
+                                            <th>Name</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>1st JP</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP1st_Name) ? "-" : Model.JP1st_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP1st_Jaati) ? "-" : Model.JP1st_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP1st_Mobile) ? "-" : Model.JP1st_Mobile)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2nd JP</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP2nd_Name) ? "-" : Model.JP2nd_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP2nd_Jaati) ? "-" : Model.JP2nd_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP2nd_Mobile) ? "-" : Model.JP2nd_Mobile)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>3rd JP</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP3rd_Name) ? "-" : Model.JP3rd_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP3rd_Jaati) ? "-" : Model.JP3rd_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.JP3rd_Mobile) ? "-" : Model.JP3rd_Mobile)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Youth Leaders (Yuva) Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-danger text-white d-flex align-items-center">
+                            <i class="ti ti-flame fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Youth Leaders (Yuva) Details</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Youth No.</th>
+                                            <th>Name</th>
+                                            <th>Age (Umra)</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                            <th>Team Count</th>
+                                            <th>Role / Responsibility</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Yuva 1</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_Name) ? "-" : Model.Yuva1_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_Umra) ? "-" : Model.Yuva1_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_Jaati) ? "-" : Model.Yuva1_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_Mobile) ? "-" : Model.Yuva1_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_TeamCount) ? "-" : Model.Yuva1_TeamCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva1_Role) ? "-" : Model.Yuva1_Role)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Yuva 2</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_Name) ? "-" : Model.Yuva2_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_Umra) ? "-" : Model.Yuva2_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_Jaati) ? "-" : Model.Yuva2_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_Mobile) ? "-" : Model.Yuva2_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_TeamCount) ? "-" : Model.Yuva2_TeamCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva2_Role) ? "-" : Model.Yuva2_Role)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Yuva 3</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_Name) ? "-" : Model.Yuva3_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_Umra) ? "-" : Model.Yuva3_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_Jaati) ? "-" : Model.Yuva3_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_Mobile) ? "-" : Model.Yuva3_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_TeamCount) ? "-" : Model.Yuva3_TeamCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Yuva3_Role) ? "-" : Model.Yuva3_Role)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Influential Family Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-secondary text-white d-flex align-items-center">
+                            <i class="ti ti-building fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Influential Families (Prabhavshali Parivar)</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Family No.</th>
+                                            <th>Head of Family (Pramukh)</th>
+                                            <th>Member Count</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                            <th>Influence Area (Prabhav Kshetra)</th>
+                                            <th>Description (Vivaran)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Family 1</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_Pramukh) ? "-" : Model.InfFamily1_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_MemberCount) ? "-" : Model.InfFamily1_MemberCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_Jaati) ? "-" : Model.InfFamily1_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_Mobile) ? "-" : Model.InfFamily1_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_PrabhavKshetra) ? "-" : Model.InfFamily1_PrabhavKshetra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily1_Vivaran) ? "-" : Model.InfFamily1_Vivaran)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Family 2</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_Pramukh) ? "-" : Model.InfFamily2_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_MemberCount) ? "-" : Model.InfFamily2_MemberCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_Jaati) ? "-" : Model.InfFamily2_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_Mobile) ? "-" : Model.InfFamily2_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_PrabhavKshetra) ? "-" : Model.InfFamily2_PrabhavKshetra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily2_Vivaran) ? "-" : Model.InfFamily2_Vivaran)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Family 3</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_Pramukh) ? "-" : Model.InfFamily3_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_MemberCount) ? "-" : Model.InfFamily3_MemberCount)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_Jaati) ? "-" : Model.InfFamily3_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_Mobile) ? "-" : Model.InfFamily3_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_PrabhavKshetra) ? "-" : Model.InfFamily3_PrabhavKshetra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.InfFamily3_Vivaran) ? "-" : Model.InfFamily3_Vivaran)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Social/Religious Contributor Families -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-info text-white d-flex align-items-center">
+                            <i class="ti ti-award fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Social & Religious Contributor Families</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Family No.</th>
+                                            <th>Head of Family (Pramukh)</th>
+                                            <th>Contribution (Yogdan)</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                            <th>Village Influence (Gaon Prabhav)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Family 1</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily1_Pramukh) ? "-" : Model.SocFamily1_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily1_Yogdan) ? "-" : Model.SocFamily1_Yogdan)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily1_Jaati) ? "-" : Model.SocFamily1_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily1_Mobile) ? "-" : Model.SocFamily1_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily1_GaonPrabhav) ? "-" : Model.SocFamily1_GaonPrabhav)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Family 2</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily2_Pramukh) ? "-" : Model.SocFamily2_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily2_Yogdan) ? "-" : Model.SocFamily2_Yogdan)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily2_Jaati) ? "-" : Model.SocFamily2_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily2_Mobile) ? "-" : Model.SocFamily2_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily2_GaonPrabhav) ? "-" : Model.SocFamily2_GaonPrabhav)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Family 3</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily3_Pramukh) ? "-" : Model.SocFamily3_Pramukh)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily3_Yogdan) ? "-" : Model.SocFamily3_Yogdan)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily3_Jaati) ? "-" : Model.SocFamily3_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily3_Mobile) ? "-" : Model.SocFamily3_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.SocFamily3_GaonPrabhav) ? "-" : Model.SocFamily3_GaonPrabhav)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Sports Persons Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-success text-white d-flex align-items-center">
+                            <i class="ti ti-trophy fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Sports Talents & Achievers</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Sports Person</th>
+                                            <th>Name</th>
+                                            <th>Sport Type (Khel Prakar)</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                            <th>Achievement (Uplabdhi)</th>
+                                            <th>Contact No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Person 1</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_Name) ? "-" : Model.Sports1_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_KhelPrakar) ? "-" : Model.Sports1_KhelPrakar)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_Jaati) ? "-" : Model.Sports1_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_Mobile) ? "-" : Model.Sports1_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_Uplabdhi) ? "-" : Model.Sports1_Uplabdhi)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports1_SamparkNo) ? "-" : Model.Sports1_SamparkNo)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Person 2</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_Name) ? "-" : Model.Sports2_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_KhelPrakar) ? "-" : Model.Sports2_KhelPrakar)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_Jaati) ? "-" : Model.Sports2_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_Mobile) ? "-" : Model.Sports2_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_Uplabdhi) ? "-" : Model.Sports2_Uplabdhi)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports2_SamparkNo) ? "-" : Model.Sports2_SamparkNo)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Person 3</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_Name) ? "-" : Model.Sports3_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_KhelPrakar) ? "-" : Model.Sports3_KhelPrakar)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_Jaati) ? "-" : Model.Sports3_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_Mobile) ? "-" : Model.Sports3_Mobile)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_Uplabdhi) ? "-" : Model.Sports3_Uplabdhi)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Sports3_SamparkNo) ? "-" : Model.Sports3_SamparkNo)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9. Women Influencers (Mahila) Details -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header text-white d-flex align-items-center" style="background-color: #e83e8c;">
+                            <i class="ti ti-gender-female fs-20 me-2 text-white"></i>
+                            <h4 class="card-title mb-0 text-dark">Women Influencers (Mahila)</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Mahila No.</th>
+                                            <th>Name</th>
+                                            <th>Age (Umra)</th>
+                                            <th>Bhumika (Role)</th>
+                                            <th>Jaati (Caste)</th>
+                                            <th>Mobile No</th>
+                                            @*<th>Village Influence (Gaon Prabhav)</th>*@
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Mahila 1</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila1_Name) ? "-" : Model.Mahila1_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila1_Umra) ? "-" : Model.Mahila1_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila1_Bhumika) ? "-" : Model.Mahila1_Bhumika)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila1_Jaati) ? "-" : Model.Mahila1_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila1_Mobile) ? "-" : Model.Mahila1_Mobile)</td>
+                                            @*<td>@(string.IsNullOrEmpty(Model.Mahila1_GaonPrabhav) ? "-" : Model.Mahila1_GaonPrabhav)</td>*@
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mahila 2</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila2_Name) ? "-" : Model.Mahila2_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila2_Umra) ? "-" : Model.Mahila2_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila2_Bhumika) ? "-" : Model.Mahila2_Bhumika)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila2_Jaati) ? "-" : Model.Mahila2_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila2_Mobile) ? "-" : Model.Mahila2_Mobile)</td>
+                                            @*<td>@(string.IsNullOrEmpty(Model.Mahila2_GaonPrabhav) ? "-" : Model.Mahila2_GaonPrabhav)</td>*@
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mahila 3</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila3_Name) ? "-" : Model.Mahila3_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila3_Umra) ? "-" : Model.Mahila3_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila3_Bhumika) ? "-" : Model.Mahila3_Bhumika)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila3_Jaati) ? "-" : Model.Mahila3_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila3_Mobile) ? "-" : Model.Mahila3_Mobile)</td>
+                                            @*<td>@(string.IsNullOrEmpty(Model.Mahila3_GaonPrabhav) ? "-" : Model.Mahila3_GaonPrabhav)</td>*@
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mahila 4</strong></td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila4_Name) ? "-" : Model.Mahila4_Name)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila4_Umra) ? "-" : Model.Mahila4_Umra)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila4_Bhumika) ? "-" : Model.Mahila4_Bhumika)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila4_Jaati) ? "-" : Model.Mahila4_Jaati)</td>
+                                            <td>@(string.IsNullOrEmpty(Model.Mahila4_Mobile) ? "-" : Model.Mahila4_Mobile)</td>
+                                            @*<td>@(string.IsNullOrEmpty(Model.Mahila4_GaonPrabhav) ? "-" : Model.Mahila4_GaonPrabhav)</td>*@
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. Problems / Issues -->
+                    <div class="row">
+                        <!-- Village / Developmental Issues -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-danger text-white d-flex align-items-center">
+                                    <i class="ti ti-alert-triangle fs-20 me-2 text-white"></i>
+                                    <h4 class="card-title mb-0 text-dark">Vikas Samasya (Developmental Issues)</h4>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered mb-0 align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Development Aspect</th>
+                                                    <th>Problem Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Sadak (Road)</strong></td>
+                                                    <td>@(Model.VP_Sadak == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Paani (Water)</strong></td>
+                                                    <td>@(Model.VP_Paani == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Bijli (Electricity)</strong></td>
+                                                    <td>@(Model.VP_Bijli == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Swasthya (Health)</strong></td>
+                                                    <td>@(Model.VP_Swasthya == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Shiksha (Education)</strong></td>
+                                                    <td>@(Model.VP_Shiksha == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Rojgar (Employment)</strong></td>
+                                                    <td>@(Model.VP_Rojgar == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Safai (Sanitation)</strong></td>
+                                                    <td>@(Model.VP_Safai == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Anya (Others Remarks)</strong></td>
+                                                    <td><span class="text-secondary">@(string.IsNullOrEmpty(Model.VP_Anya) ? "N/A" : Model.VP_Anya)</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Administrative Issues -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card shadow-sm border-0 h-100">
+                                <div class="card-header bg-warning text-dark d-flex align-items-center">
+                                    <i class="ti ti-shield fs-20 me-2 text-dark"></i>
+                                    <h4 class="card-title mb-0 text-dark">Prashasnik Samasya (Admin Issues)</h4>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered mb-0 align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Administrative Aspect</th>
+                                                    <th>Problem Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Sadak (Road)</strong></td>
+                                                    <td>@(Model.AP_Sadak == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Paani (Water)</strong></td>
+                                                    <td>@(Model.AP_Paani == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Bijli (Electricity)</strong></td>
+                                                    <td>@(Model.AP_Bijli == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Swasthya (Health)</strong></td>
+                                                    <td>@(Model.AP_Swasthya == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Shiksha (Education)</strong></td>
+                                                    <td>@(Model.AP_Shiksha == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Rojgar (Employment)</strong></td>
+                                                    <td>@(Model.AP_Rojgar == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Kanoon (Law & Order)</strong></td>
+                                                    <td>@(Model.AP_Kanoon == true ? Html.Raw("<span class='badge bg-soft-danger text-danger fs-12'><i class='ti ti-alert-circle me-1'></i>Issue Present</span>") : Html.Raw("<span class='badge bg-soft-success text-success fs-12'><i class='ti ti-circle-check me-1'></i>No Issue</span>"))</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Anya (Others Remarks)</strong></td>
+                                                    <td><span class="text-secondary">@(string.IsNullOrEmpty(Model.AP_Anya) ? "N/A" : Model.AP_Anya)</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+    function exportPageToExcel() {
+
+        var wb = XLSX.utils.book_new();
+        var ws_data = [];
+
+        $("#printArea table").each(function () {
+
+            $(this).find("tr").each(function () {
+
+                var row = [];
+
+                $(this).find("th,td").each(function () {
+                    row.push($(this).text().trim());
+                });
+
+                ws_data.push(row);
+            });
+
+            // tables ke beech blank row
+            ws_data.push([]);
+            ws_data.push([]);
+        });
+
+        var ws = XLSX.utils.aoa_to_sheet(ws_data);
+
+        XLSX.utils.book_append_sheet(wb, ws, "Booth Survey");
+
+        XLSX.writeFile(wb, "BoothSurveyDetails.xlsx");
+    }
+</script>
+<script>
+    function printPage() {
+
+        var printContents =
+            document.getElementById("printArea").innerHTML;
+
+        var originalContents =
+            document.body.innerHTML;
+
+        document.body.innerHTML = `
+        <html>
+        <head>
+            <title>Booth Survey Details</title>
+
+           <style>
+    body{
+        font-family: Arial, sans-serif;
+        padding:8px;
+        margin:0;
+        color:#000;
+        font-size:11px;
+        font-weight:600;
+        line-height:1.2;
+    }
+
+    h1,h2,h3,h4,h5,h6{
+        margin:3px 0 6px 0;
+        font-size:14px;
+        font-weight:700;
+    }
+
+    .card{
+        margin-bottom:8px !important;
+        page-break-inside:avoid;
+    }
+
+    .card-header{
+        padding:4px 8px !important;
+        font-size:13px;
+        font-weight:700;
+        background:#f3f3f3 !important;
+        color:#000 !important;
+        border:1px solid #000;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-bottom:6px !important;
+        font-size:10px;
+    }
+
+    table,th,td{
+        border:1px solid #000;
+    }
+
+    th{
+        padding:4px;
+        font-weight:700;
+        background:#efefef !important;
+    }
+
+    td{
+        padding:3px 4px;
+        font-weight:600;
+        vertical-align:top;
+    }
+
+    .row,
+    .col-md-6,
+    .col-lg-12{
+        margin:0 !important;
+        padding:0 !important;
+    }
+
+    .table-responsive{
+        overflow:visible !important;
+    }
+
+    .btn,
+    .ti{
+        display:none !important;
+    }
+     .row{
+    display:flex !important;
+    flex-wrap:wrap !important;
+}
+
+.col-md-6{
+    width:50% !important;
+    max-width:50% !important;
+    flex:0 0 50% !important;
+    display:block !important;
+    float:left;
+    padding:3px !important;
+    box-sizing:border-box;
+}
+    @@page{
+        size:A4;
+        margin:5mm;
+    }
+</style>
+
+        </head>
+
+        <body>
+ <div class="print-header">
+        <h2>Booth Survey Details</h2>
+        <h4>Booth No : @Model.BoothNo</h4>
+    </div>
+            ${printContents}
+        </body>
+        </html>
+    `;
+
+        window.print();
+
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }
+</script>
